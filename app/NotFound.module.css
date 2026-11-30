@@ -1,0 +1,84 @@
+.notFoundWrapper {
+  background-color: var(--color-paper);
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 0;
+}
+
+.centerCard {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: var(--radius-lg);
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  max-width: 720px;
+  margin: 0 auto;
+  box-shadow: 0 25px 60px rgba(15, 30, 46, 0.15);
+  border: 1px solid var(--color-ink-border);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.altitudeMarker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--color-marigold);
+  background: rgba(242, 163, 58, 0.12);
+  border: 1px solid rgba(242, 163, 58, 0.3);
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+}
+
+.errorCode {
+  font-family: var(--font-mono);
+  font-size: clamp(4rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--color-paper-light);
+  opacity: 0.25;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--color-snow);
+}
+
+.lead {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: rgba(244, 238, 225, 0.85);
+  max-width: 540px;
+}
+
+.btnRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.btnRow a:last-child {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-snow);
+}

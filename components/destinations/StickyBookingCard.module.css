@@ -1,0 +1,176 @@
+.stickyWrapper {
+  position: sticky;
+  top: 6.5rem;
+  z-index: 40;
+}
+
+.bookingCard {
+  background: var(--color-paper-light);
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  box-shadow: 0 15px 40px rgba(15, 30, 46, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-paper-border);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.priceFrom {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-faint);
+}
+
+.priceAmount {
+  font-family: var(--font-mono);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1;
+}
+
+.priceSuffix {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.discountBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-moss);
+  background: var(--color-moss-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.configBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-faint);
+}
+
+.travelerCounter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-paper);
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.5rem;
+}
+
+.counterBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 30, 46, 0.06);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.counterBtn:hover {
+  background: var(--color-marigold);
+  color: var(--color-ink);
+}
+
+.counterVal {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  padding: 0.75rem 0;
+  border-top: 1px dashed var(--color-paper-border);
+}
+
+.totalSum {
+  font-weight: 700;
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+}
+
+.actionBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.trustList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-paper-border);
+}
+
+.trustRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+  line-height: 1.4;
+}
+
+.checkIcon {
+  color: var(--color-moss);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.shieldIcon {
+  color: var(--color-glacier-deep);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 1024px) {
+  .stickyWrapper {
+    position: relative;
+    top: 0;
+    margin-top: 3rem;
+  }
+}

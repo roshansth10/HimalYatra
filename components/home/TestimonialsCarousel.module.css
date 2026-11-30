@@ -1,0 +1,180 @@
+.testimonialsSection {
+  background-color: var(--color-paper-light);
+  padding: 7rem 0;
+  position: relative;
+  border-top: 1px solid var(--color-paper-border);
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 3.5rem;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.navControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1px solid var(--color-paper-border);
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.navBtn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.counterText {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.testimonialContainer {
+  max-width: 960px;
+}
+
+.testimonialCard {
+  background: var(--color-paper);
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-paper-border);
+  box-shadow: 0 15px 40px rgba(15, 30, 46, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ratingStars {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.elevationBadge {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--color-glacier-deep);
+  padding: 0.25rem 0.65rem;
+  background: var(--color-glacier-soft);
+  border-radius: var(--radius-sm);
+}
+
+.quoteBody {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  font-weight: 300;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-paper-border);
+  flex-wrap: wrap;
+}
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.authorNameRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.authorName {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-moss);
+}
+
+.authorLocation {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+}
+
+.expeditionMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.expeditionName {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.expeditionYear {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-glacier-deep);
+}
+
+@media (max-width: 640px) {
+  .expeditionMeta {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

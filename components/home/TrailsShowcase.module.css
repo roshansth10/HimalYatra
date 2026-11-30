@@ -1,0 +1,235 @@
+.trailsSection {
+  background-color: var(--bg-navy);
+  overflow: hidden;
+  position: relative;
+}
+
+.pinWrapper {
+  width: 100%;
+  position: relative;
+}
+
+.pinTarget {
+  width: 100%;
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .pinTarget {
+    padding-block: var(--space-lg);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.headerRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: var(--space-md);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 8vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--text-snow);
+}
+
+/* Mobile-First Scroll-Snap Carousel */
+.track {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: var(--gutter);
+  padding-bottom: var(--space-sm);
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .track {
+    overflow: visible;
+    scroll-snap-type: none;
+    width: max-content;
+    gap: 2.5rem;
+    align-items: flex-start;
+  }
+}
+
+.card {
+  flex: 0 0 82vw; /* Next card peeks in on 360–430px */
+  max-width: 400px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-navy-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 640px) {
+  .card {
+    flex: 0 0 60vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    flex: 0 0 380px;
+  }
+  .cardTall {
+    transform: translateY(-10px);
+  }
+  .cardTiltLeft {
+    transform: rotate(-1.5deg) translateY(18px);
+  }
+  .cardTiltRight {
+    transform: rotate(1deg) translateY(4px);
+  }
+}
+
+.photoLink {
+  display: block;
+}
+
+.photoBox {
+  position: relative;
+  width: 100%;
+  height: 54svh;
+  min-height: 360px;
+  max-height: 520px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #101b30 0%, #05080f 100%);
+}
+
+.photo {
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-film);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .photo {
+    transform: scale(1.06);
+  }
+}
+
+.photoGrad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 15, 0.1) 0%,
+    rgba(5, 8, 15, 0.25) 45%,
+    rgba(5, 8, 15, 0.92) 100%
+  );
+}
+
+.altCircle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-saffron);
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--accent-saffron);
+  border-radius: 50% 45% 55% 40%;
+  background: rgba(5, 8, 15, 0.72);
+}
+
+.overlayInfo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 1.25rem;
+}
+
+.regionText {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-saffron);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.trailName {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-snow);
+  margin-bottom: 0.5rem;
+}
+
+.alwaysVisibleMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-mist);
+}
+
+.priceText {
+  color: var(--text-snow);
+  font-weight: 700;
+}
+
+.expandBar {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.expandBtn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-mist);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.expandedDrawer {
+  padding: 0 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.9375rem;
+  color: var(--text-mist);
+}
+
+.expandedDesc {
+  line-height: 1.5;
+}
+
+.expandedSeason {
+  font-size: 0.8125rem;
+  color: var(--text-ash);
+}
+
+.drawerLink {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-saffron);
+  font-weight: 700;
+}

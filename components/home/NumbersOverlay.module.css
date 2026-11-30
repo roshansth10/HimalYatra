@@ -1,0 +1,76 @@
+.numbersSection {
+  position: relative;
+  padding-block: var(--space-2xl);
+  overflow: hidden;
+  background-color: var(--bg-navy);
+}
+
+.bgWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bgImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+.darkOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--bg-void) 0%,
+    rgba(5, 8, 15, 0.72) 50%,
+    var(--bg-navy) 100%
+  );
+}
+
+.statsRow {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg) var(--space-md);
+}
+
+@media (min-width: 1024px) {
+  .statsRow {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.numLine {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.numVal {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  line-height: 1;
+  color: var(--text-snow);
+}
+
+.numSuffix {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: var(--accent-saffron);
+  font-weight: 700;
+}
+
+.numLabel {
+  font-size: 0.9375rem;
+  color: var(--text-mist);
+}

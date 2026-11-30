@@ -1,0 +1,53 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 850;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0.5rem;
+  padding: 0.65rem var(--gutter) calc(0.65rem + env(safe-area-inset-bottom));
+  background: rgba(5, 8, 15, 0.94);
+  border-top: 1px solid var(--border-hairline);
+  transition: transform 0.3s var(--ease-film);
+}
+
+@media (min-width: 1024px) {
+  .bar {
+    display: none;
+  }
+}
+
+.barVisible {
+  transform: translateY(0);
+}
+
+.barHidden {
+  transform: translateY(110%);
+}
+
+.enquireBtn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px 7px 3px 7px;
+  color: var(--text-snow);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.bookBtn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent-saffron);
+  color: var(--bg-void);
+  border-radius: 3px 8px 4px 10px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}

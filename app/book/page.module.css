@@ -1,0 +1,39 @@
+.bookPageWrapper {
+  background-color: var(--color-paper);
+  min-height: 100vh;
+  padding-top: 6rem;
+}
+
+.headerSection {
+  padding: 3.5rem 0 2rem;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 780px;
+}
+
+.pageTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.pageLead {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.loadingPlaceholder {
+  padding: 5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-ink-faint);
+}

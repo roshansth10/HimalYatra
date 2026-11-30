@@ -1,0 +1,39 @@
+.pageWrapper {
+  background-color: var(--color-paper);
+  min-height: 100vh;
+  padding-top: 6rem;
+}
+
+.headerSection {
+  padding: 3rem 0 2rem;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 800px;
+}
+
+.pageTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.pageLead {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.loadingPlaceholder {
+  padding: 4rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-ink-faint);
+}

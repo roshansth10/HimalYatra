@@ -1,0 +1,197 @@
+.manageWrapper {
+  background-color: var(--color-paper);
+  min-height: 100vh;
+  padding: 8rem 0 6rem;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 760px;
+  margin-bottom: 3.5rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.lead {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.lookupBox {
+  background: var(--color-paper-light);
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: 0 10px 30px rgba(15, 30, 46, 0.04);
+  max-width: 900px;
+  margin-bottom: 3.5rem;
+}
+
+.lookupForm {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr auto;
+  gap: 1.25rem;
+  align-items: flex-end;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+}
+
+.fieldInput {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  outline: none;
+}
+
+.errorAlert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-prayer-red-soft);
+  border: 1px solid var(--color-prayer-red);
+  color: var(--color-prayer-red);
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-sm);
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.recordDossier {
+  background: var(--color-paper-light);
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: 0 15px 40px rgba(15, 30, 46, 0.06);
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.dossierHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-paper-border);
+}
+
+.statusBadge {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--color-moss);
+  background: var(--color-moss-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.dossierTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--color-ink);
+  margin-bottom: 0.35rem;
+}
+
+.dossierMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.dossierGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.blockTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-paper-border);
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.infoRow span {
+  color: var(--color-ink-muted);
+}
+
+.infoRow strong {
+  font-family: var(--font-mono);
+  color: var(--color-ink);
+}
+
+.dossierFooter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-paper);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-paper-border);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+.shieldIcon {
+  color: var(--color-glacier-deep);
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .lookupForm {
+    grid-template-columns: 1fr;
+  }
+
+  .dossierGrid {
+    grid-template-columns: 1fr;
+  }
+}

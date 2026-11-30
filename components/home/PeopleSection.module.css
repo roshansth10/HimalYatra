@@ -1,0 +1,118 @@
+.peopleSection {
+  background-color: var(--bg-void);
+  padding-block: var(--space-2xl);
+  overflow: hidden;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .headerRow {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--text-snow);
+  max-width: 16ch;
+}
+
+.portraitsFlow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .portraitsFlow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portraitsFlow {
+    grid-template-columns: 1.15fr 0.9fr 1fr;
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .offsetDown {
+    margin-top: 4rem;
+  }
+
+  .offsetUp {
+    margin-top: -1.5rem;
+  }
+}
+
+.personItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.portraitFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-navy);
+}
+
+.portraitImg {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.yearsTag {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--bg-void);
+  background-color: var(--accent-saffron);
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+}
+
+.personText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.villageText {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-ash);
+}
+
+.personName {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--text-snow);
+}
+
+.personQuote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text-mist);
+}

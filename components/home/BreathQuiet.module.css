@@ -1,0 +1,40 @@
+.breath {
+  min-height: 55svh;
+  background-color: var(--bg-void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: var(--space-2xl);
+}
+
+.breathLine {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 5.5vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-snow);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s var(--ease-film), transform 0.9s var(--ease-film);
+}
+
+.breathLineVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.breathSub {
+  display: block;
+  margin-top: var(--space-md);
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-saffron);
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-film) 0.25s;
+}
+
+.breathSubVisible {
+  opacity: 0.9;
+}

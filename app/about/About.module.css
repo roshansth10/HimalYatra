@@ -1,0 +1,357 @@
+.aboutPage {
+  background-color: var(--color-paper);
+  min-height: 100vh;
+  padding-top: 6rem;
+}
+
+.heroSection {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid var(--color-paper-border);
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 860px;
+}
+
+.displayTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.leadText {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+/* Story Section */
+.storySection {
+  padding: 6rem 0;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.storyTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sectionTag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--color-glacier-deep);
+}
+
+.sectionHeading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.storyParagraph {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink-muted);
+}
+
+.credentialsBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--color-paper-light);
+  border-left: 3px solid var(--color-marigold);
+  border-radius: var(--radius-sm);
+  margin-top: 1rem;
+}
+
+.credIcon {
+  color: var(--color-glacier-deep);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.credTitle {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: 0.35rem;
+}
+
+.credDesc {
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(15, 30, 46, 0.08);
+}
+
+.storyImg {
+  object-fit: cover;
+}
+
+.imageCaption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+  margin-top: 0.75rem;
+}
+
+/* Porter Welfare Charter */
+.welfareSection {
+  padding: 4rem 0 6rem;
+}
+
+.welfareCard {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: var(--radius-lg);
+  padding: clamp(2.5rem, 5vw, 4.5rem);
+  box-shadow: 0 20px 50px rgba(15, 30, 46, 0.2);
+  border: 1px solid var(--color-ink-border);
+}
+
+.welfareHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.welfareIcon {
+  color: var(--color-marigold);
+  flex-shrink: 0;
+}
+
+.welfareTag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--color-marigold);
+}
+
+.welfareTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 300;
+  color: var(--color-snow);
+}
+
+.welfareLead {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: rgba(244, 238, 225, 0.85);
+  max-width: 800px;
+  margin-bottom: 2.5rem;
+}
+
+.welfareGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.welfareItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.checkIcon {
+  color: var(--color-marigold);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.welfareItem strong {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  color: var(--color-snow);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.welfareItem p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-faint);
+}
+
+/* Guide Team */
+.teamSection {
+  padding: 6rem 0;
+  background: var(--color-paper-light);
+  border-top: 1px solid var(--color-paper-border);
+}
+
+.teamHeader {
+  max-width: 700px;
+  margin-bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.teamTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.teamSubtitle {
+  font-size: 1.0625rem;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.teamCard {
+  background: var(--color-paper);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-paper-border);
+  box-shadow: 0 10px 30px rgba(15, 30, 46, 0.04);
+}
+
+.guideImgWrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+}
+
+.guideImg {
+  object-fit: cover;
+}
+
+.experienceTag {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 0.3rem 0.75rem;
+  background: rgba(15, 30, 46, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-snow);
+  border-radius: var(--radius-sm);
+}
+
+.guideContent {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.guideName {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.guideRole {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-glacier-deep);
+  font-weight: 600;
+}
+
+.guideHometown {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-ink-faint);
+  margin-bottom: 0.75rem;
+}
+
+.guideBio {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+/* Bottom CTA */
+.bottomCtaSection {
+  padding: 6rem 0 8rem;
+}
+
+.bottomCtaCard {
+  background: var(--color-paper-light);
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-lg);
+  padding: 4rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.ctaCardTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  color: var(--color-ink);
+}
+
+.ctaCardText {
+  font-size: 1.0625rem;
+  color: var(--color-ink-muted);
+  max-width: 600px;
+}
+
+.ctaBtnRow {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .storyGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .welfareGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+}

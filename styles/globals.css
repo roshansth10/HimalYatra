@@ -1,0 +1,474 @@
+/* =========================================================================
+   HIMAL YATRA — MOBILE-FIRST DARK CINEMA DESIGN SYSTEM
+   "A short film about the Himalaya that happens to be a website."
+   ========================================================================= */
+
+:root {
+  /* Core Dark Cinema Palette */
+  --bg-void: #05080F;
+  --bg-navy: #0B1220;
+  --bg-navy-elevated: #111A2E;
+  --bg-navy-glass: rgba(11, 18, 32, 0.86);
+
+  /* Typography Ink */
+  --text-snow: #F5F7FA;
+  --text-mist: #B4C0D0;
+  --text-ash: #7A889B;
+  --border-hairline: rgba(245, 247, 250, 0.14);
+  --border-strong: rgba(245, 247, 250, 0.28);
+
+  /* Single Warm Accent */
+  --accent-saffron: #E8A33D;
+  --accent-saffron-hover: #F0B254;
+  --accent-saffron-glow: rgba(232, 163, 61, 0.28);
+
+  /* Five-Colour Prayer Flag (Lungta) — Intentional Details Only */
+  --flag-blue: #1D4ED8;
+  --flag-white: #F8FAFC;
+  --flag-red: #CC3B2F;
+  --flag-green: #2E7D5B;
+  --flag-yellow: #E8A33D;
+
+  /* Expressive Display + Quiet Sans (2 Families Max) */
+  --font-display: var(--font-fraunces, "Fraunces", Georgia, serif);
+  --font-sans: var(--font-plus-jakarta, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Spacing Scale (clamp-based, mobile-first) */
+  --space-2xs: clamp(0.25rem, 0.5vw, 0.5rem);
+  --space-xs: clamp(0.5rem, 1vw, 0.75rem);
+  --space-sm: clamp(0.75rem, 1.5vw, 1.25rem);
+  --space-md: clamp(1rem, 2.5vw, 2rem);
+  --space-lg: clamp(1.5rem, 4vw, 3.5rem);
+  --space-xl: clamp(2.5rem, 6vw, 5.5rem);
+  --space-2xl: clamp(4rem, 10vw, 9rem);
+
+  /* Fluid Type Scale */
+  --type-hero: clamp(3rem, 14vw, 12rem);
+  --type-section: clamp(2rem, 8vw, 6rem);
+  --type-subhead: clamp(1.35rem, 3.5vw, 2.5rem);
+  --type-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --type-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+
+  /* Layout */
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --container-max: 90rem; /* 1440px */
+  --container-prose: 46rem;
+
+  /* Motion */
+  --ease-film: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================================================
+   Reset & Mobile-First Base
+   ========================================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px; /* Never below 16px to prevent iOS input zoom */
+  background-color: var(--bg-void);
+  color: var(--text-snow);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100svh;
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--bg-navy);
+  color: var(--text-snow);
+  font-size: var(--type-body);
+  line-height: 1.65;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Subtle Static Film Grain — Desktop Only & Disabled on Low-Power */
+@media (min-width: 768px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.05;
+    background-image: url("/images/noise.png");
+    background-repeat: repeat;
+    background-size: 64px 64px;
+  }
+}
+
+html[data-low-power="true"] body::after {
+  display: none !important;
+}
+
+/* Accessibility Focus & Touch Press Feedback */
+:focus-visible {
+  outline: 2px solid var(--accent-saffron);
+  outline-offset: 3px;
+}
+
+a, button {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:active,
+a:active {
+  transform: scale(0.97);
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Prevent iOS zoom on inputs */
+input, select, textarea {
+  font-size: 16px;
+  font-family: inherit;
+}
+
+/* =========================================================================
+   Layout Containers
+   ========================================================================= */
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wrap-prose {
+  width: 100%;
+  max-width: var(--container-prose);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* =========================================================================
+   Typography & Hand-Made Ink Accents
+   ========================================================================= */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 247, 250, 0.35);
+}
+
+.devanagari-ghost {
+  font-weight: 700;
+  color: rgba(245, 247, 250, 0.045);
+  user-select: none;
+  pointer-events: none;
+  line-height: 0.9;
+}
+
+.hand-note {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--accent-saffron);
+  letter-spacing: 0.01em;
+}
+
+/* Dhaka-fabric subtle woven divider */
+.dhaka-divider {
+  width: 100%;
+  height: 6px;
+  opacity: 0.45;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--flag-red) 0 4px,
+    transparent 4px 8px,
+    var(--accent-saffron) 8px 12px,
+    transparent 12px 16px,
+    var(--text-snow) 16px 18px,
+    transparent 18px 24px
+  );
+}
+
+/* =========================================================================
+   Hand-Crafted Buttons (Not generic rounded amber pills)
+   ========================================================================= */
+
+.btn-ink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 54px;
+  width: 100%;
+  padding: 0.95rem 1.75rem;
+  background-color: var(--accent-saffron);
+  color: var(--bg-void);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 3px 8px 4px 10px; /* Slightly irregular hand-cut ink edge */
+  box-shadow: 4px 4px 0 rgba(245, 247, 250, 0.18);
+  transition: transform 0.18s var(--ease-film), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .btn-ink {
+    width: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-ink:hover {
+    background-color: var(--accent-saffron-hover);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(245, 247, 250, 0.26);
+  }
+}
+
+.btn-ink:active {
+  transform: scale(0.97) translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(245, 247, 250, 0.14);
+}
+
+.btn-prayer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.75rem 0.25rem;
+  color: var(--text-snow);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn-prayer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--flag-blue) 0% 20%,
+    var(--flag-white) 20% 40%,
+    var(--flag-red) 40% 60%,
+    var(--flag-green) 60% 80%,
+    var(--flag-yellow) 80% 100%
+  );
+  transform-origin: left;
+  transform: scaleX(0.38);
+  transition: transform 0.35s var(--ease-film);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-prayer-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.btn-prayer-link:active::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================================
+   Custom Cursor — Desktop Pointer Fine Only
+   ========================================================================= */
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-dot {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    background-color: var(--accent-saffron);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+
+  .custom-cursor-ring {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(232, 163, 61, 0.75);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bg-void);
+    transition: width 0.25s var(--ease-film), height 0.25s var(--ease-film), background-color 0.25s ease;
+  }
+
+  .custom-cursor-ring.cursor-active {
+    width: 72px;
+    height: 72px;
+    background-color: rgba(232, 163, 61, 0.92);
+    border-color: var(--accent-saffron);
+  }
+}
+
+/* =========================================================================
+   Prefers-Reduced-Motion Guarantees
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body::after,
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   Internal Pages Cohesive Dark-Cinema Token Aliases & Utilities
+   ========================================================================= */
+
+:root {
+  --color-paper: var(--bg-navy);
+  --color-paper-light: var(--bg-navy-elevated);
+  --color-paper-dark: var(--bg-void);
+  --color-paper-border: var(--border-hairline);
+  --color-ink: var(--text-snow);
+  --color-ink-muted: var(--text-mist);
+  --color-ink-faint: var(--text-ash);
+  --color-ink-border: var(--border-hairline);
+  --color-glacier: var(--accent-saffron);
+  --color-glacier-deep: var(--accent-saffron);
+  --color-glacier-soft: rgba(232, 163, 61, 0.14);
+  --color-marigold: var(--accent-saffron);
+  --color-marigold-hover: var(--accent-saffron-hover);
+  --color-marigold-glow: var(--accent-saffron-glow);
+  --color-prayer-red: var(--flag-red);
+  --color-prayer-red-soft: rgba(204, 59, 47, 0.16);
+  --color-moss: var(--flag-green);
+  --color-moss-soft: rgba(46, 125, 91, 0.18);
+  --color-snow: var(--text-snow);
+  --font-serif: var(--font-display);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+  --transition-fast: 0.2s var(--ease-film);
+  --transition-medium: 0.35s var(--ease-film);
+  --container-narrow: 64rem;
+}
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-saffron);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.altitude-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(5, 8, 15, 0.8);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-saffron);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 52px;
+  padding: 0.9rem 1.65rem;
+  background-color: var(--accent-saffron);
+  color: var(--bg-void) !important;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border-radius: 3px 8px 4px 10px;
+  transition: transform 0.16s var(--ease-film), background-color 0.2s ease;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0.85rem 1.5rem;
+  background: transparent;
+  color: var(--text-snow);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px 8px 3px 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s ease, transform 0.16s var(--ease-film);
+}

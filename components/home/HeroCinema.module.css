@@ -1,0 +1,159 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  padding-top: calc(5rem + env(safe-area-inset-top));
+  padding-bottom: clamp(4.5rem, 10vh, 7rem);
+}
+
+.mediaLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.snowMask {
+  z-index: 3;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 70%, transparent 100%);
+}
+
+.heroImg {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 15, 0.55) 0%,
+    rgba(5, 8, 15, 0.22) 38%,
+    rgba(5, 8, 15, 0.72) 76%,
+    var(--bg-void) 100%
+  );
+}
+
+.devanagariBg {
+  position: absolute;
+  top: 14%;
+  right: -1rem;
+  z-index: 2;
+  font-size: clamp(4.5rem, 20vw, 15rem);
+}
+
+.contentWrap {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+
+.stampRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: var(--space-sm);
+}
+
+.coordStamp {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--text-mist);
+  padding: 0.25rem 0.6rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 2px;
+}
+
+.handNote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--accent-saffron);
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 13.5vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--text-snow);
+  margin-bottom: var(--space-md);
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleSaffron {
+  color: var(--accent-saffron);
+  font-style: italic;
+}
+
+.bottomRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+@media (min-width: 1024px) {
+  .bottomRow {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.heroSub {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--text-mist);
+  max-width: 34rem;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .ctaGroup {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    width: auto;
+  }
+}
+
+.trekkerScroll {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .trekkerScroll {
+    display: block;
+    position: absolute;
+    right: var(--gutter);
+    bottom: 2rem;
+    z-index: 6;
+  }
+}
+
+.trekkerDot {
+  animation: trekkerClimb 2.4s ease-in-out infinite;
+}
+
+@keyframes trekkerClimb {
+  0%, 100% { transform: translateY(4px); opacity: 0.5; }
+  50% { transform: translateY(-16px); opacity: 1; }
+}

@@ -1,0 +1,139 @@
+.stripsSection {
+  background-color: var(--bg-navy);
+  padding-block: var(--space-2xl);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--text-snow);
+  margin-bottom: var(--space-lg);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.strip {
+  position: relative;
+  width: 100%;
+  min-height: 92px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: min-height 0.45s var(--ease-film), border-radius 0.45s var(--ease-film), border-color 0.25s ease;
+  background-color: var(--bg-navy-elevated);
+}
+
+.stripOpen {
+  min-height: 240px;
+  border-radius: 28px;
+  border-color: var(--accent-saffron);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover {
+    min-height: 240px;
+    border-radius: 28px;
+    border-color: var(--accent-saffron);
+  }
+}
+
+.stripImg {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.7s var(--ease-film);
+}
+
+.stripOpen .stripImg {
+  opacity: 0.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover .stripImg {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+.stripWash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 8, 15, 0.88) 0%, rgba(5, 8, 15, 0.55) 100%);
+}
+
+.stripContent {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: inherit;
+}
+
+.stripTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stripTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.5vw, 2rem);
+  font-weight: 400;
+  color: var(--text-snow);
+}
+
+.stripToggle {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  color: var(--accent-saffron);
+  min-width: 32px;
+  text-align: right;
+}
+
+.stripExtra {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease-film), opacity 0.35s ease, margin-top 0.35s ease;
+}
+
+.stripOpen .stripExtra {
+  max-height: 160px;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover .stripExtra {
+    max-height: 160px;
+    opacity: 1;
+    margin-top: 0.75rem;
+  }
+}
+
+.stripDetail {
+  font-size: 0.9375rem;
+  color: var(--text-mist);
+  max-width: 38rem;
+  margin-bottom: 0.5rem;
+}
+
+.stripLink {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-saffron);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}

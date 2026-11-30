@@ -1,0 +1,254 @@
+.timelineWrapper {
+  margin: 3.5rem 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--color-glacier-deep);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.toggleButtons {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.textBtn {
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.textBtn:hover {
+  color: var(--color-marigold);
+}
+
+.divider {
+  color: var(--color-ink-faint);
+}
+
+.timelineTrack {
+  display: flex;
+  flex-direction: column;
+}
+
+.dayNode {
+  display: flex;
+  gap: 2rem;
+  position: relative;
+}
+
+.lineMarker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+}
+
+.dayBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-paper-light);
+  border: 1px solid var(--color-paper-border);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all var(--transition-fast);
+}
+
+.dayNodeOpen .dayBadge {
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  border-color: var(--color-marigold);
+  box-shadow: 0 4px 15px var(--color-marigold-glow);
+}
+
+.verticalLine {
+  width: 2px;
+  flex-grow: 1;
+  background: var(--color-paper-border);
+  margin-top: -4px;
+  margin-bottom: -4px;
+}
+
+.dayNode:last-child .verticalLine {
+  display: none;
+}
+
+.dayContent {
+  flex-grow: 1;
+  padding-bottom: 2.25rem;
+}
+
+.dayTrigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.75rem;
+  background: var(--color-paper-light);
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dayTrigger:hover {
+  border-color: var(--color-ink);
+}
+
+.dayNodeOpen .dayTrigger {
+  background: var(--color-paper);
+  border-color: var(--color-ink);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.triggerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dayNumLabel {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  color: var(--color-glacier-deep);
+}
+
+.dayTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.triggerRight {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.quickMetrics {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.metricDistance {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+}
+
+.chevron {
+  color: var(--color-ink-muted);
+  transition: transform var(--transition-fast);
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+}
+
+.dayBody {
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-top: none;
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dayDesc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+.dayFooter {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-paper-border);
+  flex-wrap: wrap;
+}
+
+.footerItem {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.footerIcon {
+  color: var(--color-glacier-deep);
+}
+
+@media (max-width: 768px) {
+  .dayNode {
+    gap: 1rem;
+  }
+
+  .lineMarker {
+    width: 32px;
+  }
+
+  .dayBadge {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+
+  .dayTrigger {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .triggerRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

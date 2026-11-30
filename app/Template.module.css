@@ -1,0 +1,48 @@
+.routeShell {
+  position: relative;
+  min-height: 100svh;
+}
+
+.wipeOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  pointer-events: none;
+  background-color: var(--bg-void);
+  transform: translateX(0%);
+  animation: sweepOut 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.flagRibbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 6px;
+  background: linear-gradient(
+    180deg,
+    var(--flag-blue) 0% 20%,
+    var(--flag-white) 20% 40%,
+    var(--flag-red) 40% 60%,
+    var(--flag-green) 60% 80%,
+    var(--flag-yellow) 80% 100%
+  );
+}
+
+@keyframes sweepOut {
+  0% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(102%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wipeOverlay {
+    display: none;
+  }
+}

@@ -1,0 +1,181 @@
+.mapSection {
+  position: relative;
+  background-color: var(--bg-void);
+  padding-block: var(--space-2xl);
+  overflow: hidden;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.topoBg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 300C120 220 260 280 380 180C500 80 560 120 600 60M0 420C140 350 280 410 420 310C540 220 580 260 600 210' stroke='%23B4C0D0' stroke-width='0.75' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+.headerFlex {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .headerFlex {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.compassTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-saffron);
+  margin-bottom: 0.5rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--text-snow);
+}
+
+.sectionNote {
+  font-size: 0.9375rem;
+  color: var(--text-mist);
+  max-width: 24rem;
+}
+
+.curveBox {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-bottom: var(--space-lg);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.curveSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile: Vertical scrollable route with left trail line */
+.waypointsTrack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-left: 1.25rem;
+  border-left: 2px dashed rgba(232, 163, 61, 0.45);
+}
+
+@media (min-width: 768px) {
+  .waypointsTrack {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .waypointsTrack {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.waypointCard {
+  background-color: var(--bg-navy);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.waypointActive {
+  border-color: var(--accent-saffron);
+}
+
+.wpThumb {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background-color: var(--bg-navy-elevated);
+}
+
+.wpImg {
+  object-fit: cover;
+}
+
+.passportStamp {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-saffron);
+  background: rgba(5, 8, 15, 0.85);
+  border: 1px solid rgba(232, 163, 61, 0.5);
+  padding: 0.25rem 0.55rem;
+  transform: rotate(-1.5deg);
+}
+
+.wpBody {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wpTop {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-ash);
+}
+
+.wpIndex {
+  color: var(--accent-saffron);
+  font-weight: 700;
+}
+
+.wpTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--text-snow);
+}
+
+.wpNote {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-mist);
+}
+
+.wpLink {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-saffron);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}

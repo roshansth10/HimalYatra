@@ -1,0 +1,62 @@
+.purposeSection {
+  background-color: var(--bg-navy);
+  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.purposeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .purposeGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+.bwFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-void);
+}
+
+.bwImg {
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.textCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.devanagariStamp {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: rgba(245, 247, 250, 0.06);
+  line-height: 0.9;
+  user-select: none;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.85rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--text-snow);
+}
+
+.body {
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--text-mist);
+}
