@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteImages } from "@/data/images";
 import HandmadeButton from "@/components/common/HandmadeButton";
-import SnowCanvas from "@/components/SnowCanvas";
-import { useLowPower } from "@/hooks/useLowPower";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -19,13 +17,12 @@ if (typeof window !== "undefined") {
 export default function HeroCinema() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const lowPower = useLowPower();
 
   useGSAP(
     () => {
       const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isDesktop = window.innerWidth >= 1024;
-      if (isReduced || lowPower || !isDesktop || !sectionRef.current || !bgRef.current) return;
+      if (isReduced || !isDesktop || !sectionRef.current || !bgRef.current) return;
 
       gsap.to(bgRef.current, {
         yPercent: 18,
@@ -39,7 +36,7 @@ export default function HeroCinema() {
         },
       });
     },
-    { scope: sectionRef, dependencies: [lowPower] }
+    { scope: sectionRef }
   );
 
   return (
@@ -52,7 +49,6 @@ export default function HeroCinema() {
           fill
           priority
           fetchPriority="high"
-          quality={72}
           sizes="100vw"
           className={styles.heroImg}
           placeholder="blur"
@@ -60,9 +56,6 @@ export default function HeroCinema() {
         />
         <div className={styles.vignette} />
       </div>
-
-      {/* Smooth falling snow between photo (z:1) and text (z:5), bottom 30% faded out */}
-      <SnowCanvas variant="hero" className={styles.snowMask} />
 
       {/* Faint Devanagari Backdrop */}
       <div className={`${styles.devanagariBg} devanagari-ghost`} aria-hidden="true">

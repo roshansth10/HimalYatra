@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { siteImages } from "@/data/images";
-import SnowCanvas, { SnowVariant } from "@/components/SnowCanvas";
 import styles from "./DayOnTheTrail.module.css";
 
 interface TrailHour {
@@ -12,7 +11,7 @@ interface TrailHour {
   title: string;
   sensory: string;
   imageKey: keyof typeof siteImages;
-  bgStyle: string;
+  bgColor: string;
 }
 
 const HOURS: TrailHour[] = [
@@ -23,9 +22,7 @@ const HOURS: TrailHour[] = [
     sensory:
       "Your hands wrap around a hot tin mug of ginger tea while frost still clings to the slate roof. Across the valley, the first gold light touches the granite spear of Ama Dablam.",
     imageKey: "trailDawn",
-    // Warm Himalayan Midnight & subtle Alpine Amber dawn glow (no muddy brown)
-    bgStyle:
-      "radial-gradient(ellipse at 18% 22%, rgba(217, 155, 61, 0.15) 0%, #172230 52%, #101722 100%)",
+    bgColor: "#2C1D0E", // Dawn gold-umber
   },
   {
     time: "12:30 PM",
@@ -34,7 +31,7 @@ const HOURS: TrailHour[] = [
     sensory:
       "Boots unlaced beside a roaring yak-dung stove. Steaming lentil soup, wild mustard greens, and stories traded with Sherpa elders who know every boulder by name.",
     imageKey: "trailTeahouse",
-    bgStyle: "linear-gradient(180deg, #172230 0%, #101722 100%)",
+    bgColor: "#172638", // Crisp midday alpine slate
   },
   {
     time: "02:15 PM",
@@ -43,7 +40,7 @@ const HOURS: TrailHour[] = [
     sensory:
       "At this height, breath slows to a metronome. Five-colour flags snap above the Khumbu Icefall, carrying silent blessings down into the glacier below.",
     imageKey: "trailSummit",
-    bgStyle: "linear-gradient(180deg, #101722 0%, #172230 100%)",
+    bgColor: "#0D1829", // Deep high-altitude dusk
   },
   {
     time: "09:30 PM",
@@ -52,25 +49,9 @@ const HOURS: TrailHour[] = [
     sensory:
       "No streetlamps for a hundred kilometers. Above the dark jagged ridge, the galactic core burns through thin air while the whole valley sleeps.",
     imageKey: "trailNight",
-    bgStyle: "linear-gradient(180deg, #0B111A 0%, #05080F 100%)",
+    bgColor: "#05080F", // Midnight void
   },
 ];
-
-function getVariantFromTime(timeStr: string): SnowVariant {
-  const match = timeStr.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-  if (!match) return "day";
-  let hour = parseInt(match[1], 10);
-  const minute = parseInt(match[2], 10);
-  const period = match[3].toUpperCase();
-
-  if (period === "PM" && hour !== 12) hour += 12;
-  if (period === "AM" && hour === 12) hour = 0;
-
-  const totalMinutes = hour * 60 + minute;
-  if (totalMinutes < 9 * 60) return "dawn";
-  if (totalMinutes < 18 * 60) return "day";
-  return "night";
-}
 
 export default function DayOnTheTrail() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -98,14 +79,11 @@ export default function DayOnTheTrail() {
 
   const currentHour = HOURS[activeIndex] || HOURS[0];
   const currentImg = siteImages[currentHour.imageKey] || siteImages.trailDawn;
-  const activeVariant = getVariantFromTime(currentHour.time);
-  const isNight = activeVariant === "night";
 
   return (
     <section
-      id="day-on-the-trail"
       className={styles.daySection}
-      style={{ background: currentHour.bgStyle }}
+      style={{ backgroundColor: currentHour.bgColor }}
     >
       <div className="wrap">
         <div className={styles.headerBlock}>
@@ -114,43 +92,32 @@ export default function DayOnTheTrail() {
         </div>
 
         <div className={styles.storyLayout}>
-          {/* Desktop Sticky Photo Frame (<figure> with overflow-hidden + clipped SnowCanvas) */}
+          {/* Desktop Sticky Photo Frame */}
           <div className={styles.desktopStickyCol}>
-            <figure className={styles.stickyFrame}>
+            <div className={styles.stickyFrame}>
               <Image
-                key={currentImg.url}
                 src={currentImg.url}
                 alt={currentImg.alt}
                 fill
                 loading="lazy"
-                quality={72}
                 sizes="520px"
-                className={`${styles.stickyImg} ${isNight ? styles.nightGradeImg : ""}`}
+                className={styles.stickyImg}
                 placeholder="blur"
                 blurDataURL={currentImg.blurDataURL}
               />
-              <div
-                className={`${styles.frameOverlay} ${isNight ? styles.nightNavyWash : ""}`}
-              />
-              <SnowCanvas
-                key={activeVariant}
-                variant={activeVariant}
-                className={styles.frameCanvas}
-              />
-              <figcaption className={styles.frameStamp}>
+              <div className={styles.frameOverlay} />
+              <div className={styles.frameStamp}>
                 <span>{currentHour.time}</span>
                 <span>{currentHour.altitude}</span>
-              </figcaption>
-            </figure>
+              </div>
+            </div>
           </div>
 
-          {/* Timeline Moments (with inline mobile <figure> & active-only SnowCanvas) */}
+          {/* Timeline Moments (with inline mobile photo) */}
           <div className={styles.momentsCol}>
             {HOURS.map((item, idx) => {
               const img = siteImages[item.imageKey] || siteImages.trailDawn;
               const isActive = idx === activeIndex;
-              const stepVariant = getVariantFromTime(item.time);
-              const stepIsNight = stepVariant === "night";
 
               return (
                 <article
@@ -161,33 +128,19 @@ export default function DayOnTheTrail() {
                   data-index={idx}
                   className={`${styles.momentCard} ${isActive ? styles.momentActive : ""}`}
                 >
-                  <figure className={styles.mobilePhoto}>
+                  <div className={styles.mobilePhoto}>
                     <Image
                       src={img.url}
                       alt={img.alt}
                       fill
                       loading="lazy"
-                      quality={70}
                       sizes="100vw"
-                      className={`${styles.stickyImg} ${stepIsNight ? styles.nightGradeImg : ""}`}
+                      className={styles.stickyImg}
                       placeholder="blur"
                       blurDataURL={img.blurDataURL}
                     />
-                    <div
-                      className={`${styles.frameOverlay} ${stepIsNight ? styles.nightNavyWash : ""}`}
-                    />
-                    {isActive && (
-                      <SnowCanvas
-                        key={`mob-${stepVariant}`}
-                        variant={stepVariant}
-                        className={styles.frameCanvas}
-                      />
-                    )}
-                    <figcaption className={styles.mobileCaption}>
-                      <span>{item.time}</span>
-                      <span>{item.altitude}</span>
-                    </figcaption>
-                  </figure>
+                    <div className={styles.frameOverlay} />
+                  </div>
 
                   <div className={styles.momentMeta}>
                     <span className={styles.momentTime}>{item.time}</span>

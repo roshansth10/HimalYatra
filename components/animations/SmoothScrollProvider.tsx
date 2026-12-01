@@ -5,7 +5,6 @@ import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
-import { useLowPower } from "@/hooks/useLowPower";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -34,12 +33,10 @@ export default function SmoothScrollProvider({
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
-  const lowPower = useLowPower();
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const isDesktopViewport = window.innerWidth >= 1024;
+    const isMobileViewport = window.innerWidth < 1024;
     setIsReducedMotion(motionQuery.matches);
 
     const handleMotionChange = (e: MediaQueryListEvent) => {
@@ -47,9 +44,9 @@ export default function SmoothScrollProvider({
     };
     motionQuery.addEventListener("change", handleMotionChange);
 
-    // Leave native scrolling on touch/mobile devices or low-power/reduced-motion;
-    // enable Lenis only when pointer is fine and desktop >= 1024px.
-    if (motionQuery.matches || lowPower || !finePointer || !isDesktopViewport) {
+    // Leave native scrolling on touch/mobile devices or reduced-motion;
+    // enable Lenis only on desktop >= 1024px.
+    if (motionQuery.matches || isMobileViewport) {
       return () => {
         motionQuery.removeEventListener("change", handleMotionChange);
       };
@@ -84,7 +81,7 @@ export default function SmoothScrollProvider({
       lenisRef.current = null;
       setLenisInstance(null);
     };
-  }, [lowPower]);
+  }, []);
 
   useEffect(() => {
     if (lenisRef.current) {
@@ -98,7 +95,7 @@ export default function SmoothScrollProvider({
       rafId = requestAnimationFrame(() => {
         ScrollTrigger.refresh();
       });
-    }, 180);
+    }, 120);
 
     return () => {
       clearTimeout(timeout);
