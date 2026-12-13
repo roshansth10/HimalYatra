@@ -25,14 +25,14 @@ export default function HeroCinema() {
       if (isReduced || !isDesktop || !sectionRef.current || !bgRef.current) return;
 
       gsap.to(bgRef.current, {
-        yPercent: 18,
-        scale: 1.06,
+        yPercent: 10,
+        scale: 1.04,
         ease: "none",
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
           end: "bottom top",
-          scrub: 0.5,
+          scrub: 0.6,
         },
       });
     },
@@ -41,7 +41,7 @@ export default function HeroCinema() {
 
   return (
     <section ref={sectionRef} className={styles.hero}>
-      {/* Full-bleed photographic frame (fetchPriority="high" for <2.5s mobile LCP) */}
+      {/* Layer 1: Himalayan Photography with Balanced Directional Gradient */}
       <div ref={bgRef} className={styles.mediaLayer}>
         <Image
           src={siteImages.heroMountain.url}
@@ -57,54 +57,50 @@ export default function HeroCinema() {
         <div className={styles.vignette} />
       </div>
 
-      {/* Faint Devanagari Backdrop */}
-      <div className={`${styles.devanagariBg} devanagari-ghost`} aria-hidden="true">
-        हिमाल यात्रा
+      {/* Layer 2: Understated Architectural Nepali Typographic Watermark (हिमाल यात्रा) */}
+      <div className={styles.nepaliWatermarkWrap} aria-hidden="true">
+        <span className={styles.nepaliWatermark}>हिमाल यात्रा</span>
       </div>
 
-      {/* Content Overlapping Mountain */}
+      {/* Layer 3: Refined Foreground Editorial Composition */}
       <div className={styles.contentWrap}>
         <div className="wrap">
-          <div className={styles.stampRow}>
-            <span className={styles.coordStamp}>27°50′N 86°51′E · KHUMBU DAWN</span>
-            <span className={styles.handNote}>
-              — Ama Dablam, 6,812 m
-            </span>
-          </div>
+          <div className={styles.heroInner}>
+            <div className={styles.metaRow}>
+              <span className={styles.coordStamp}>NEPAL HIMALAYA · 27°50′N 86°51′E</span>
+              <span className={styles.locationNote}>Khumbu, Annapurna &amp; Upper Mustang</span>
+            </div>
 
-          <h1 className={styles.heroTitle}>
-            <span className={styles.titleLine}>Walk slowly.</span>
-            <span className={`${styles.titleLine} ${styles.titleSaffron}`}>
-              Arrive changed.
-            </span>
-          </h1>
+            <h1 className={styles.heroTitle}>
+              <span className={styles.titleLine}>Walk slowly.</span>
+              <span className={`${styles.titleLine} ${styles.titleGold}`}>
+                Arrive changed.
+              </span>
+            </h1>
 
-          <div className={styles.bottomRow}>
-            <p className={styles.heroSub}>
-              Unhurried Himalayan expeditions led by Sherpa elders, high-altitude medics, and teahouse families across Nepal.
-            </p>
+            <div className={styles.bottomRow}>
+              <p className={styles.heroSub}>
+                Unhurried Himalayan journeys led by Sherpa elders, high-altitude medics, and
+                teahouse families across Nepal.
+              </p>
 
-            <div className={styles.ctaGroup}>
-              <HandmadeButton href="/book" variant="saffron" cursorLabel="Book">
-                Plan Your Walk
-              </HandmadeButton>
-              <Link href="/destinations" className="btn-prayer-link" data-cursor="Trails">
-                See all 28 trails →
-              </Link>
+              <div className={styles.ctaGroup}>
+                <HandmadeButton href="/book" variant="saffron" cursorLabel="Book">
+                  Plan Your Walk
+                </HandmadeButton>
+                <Link href="/destinations" className={styles.secondaryLink} data-cursor="Trails">
+                  See all 28 trails →
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Micro-interaction: tiny trekker walking up a trail line */}
-      <div className={styles.trekkerScroll} aria-hidden="true">
-        <svg width="20" height="44" viewBox="0 0 20 44" fill="none">
-          <line x1="10" y1="2" x2="10" y2="42" stroke="rgba(245,247,250,0.3)" strokeWidth="1" strokeDasharray="2 3" />
-          <g className={styles.trekkerDot}>
-            <circle cx="10" cy="30" r="2.2" fill="#E8A33D" />
-            <path d="M10 32.5V37M10 34L7 36M10 34L13 35" stroke="#E8A33D" strokeWidth="1.3" strokeLinecap="round" />
-          </g>
-        </svg>
+      {/* Subtle Scroll Cue (Desktop Only) */}
+      <div className={styles.scrollCue} aria-hidden="true">
+        <span className={styles.scrollLine} />
+        <span className={styles.scrollLabel}>Scroll</span>
       </div>
     </section>
   );

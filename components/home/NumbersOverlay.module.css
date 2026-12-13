@@ -1,8 +1,9 @@
 .numbersSection {
   position: relative;
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-xl);
   overflow: hidden;
-  background-color: var(--bg-navy);
+  background-color: var(--navy-deep);
+  color: var(--on-dark-heading);
 }
 
 .bgWrap {
@@ -22,9 +23,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    var(--bg-void) 0%,
-    rgba(5, 8, 15, 0.72) 50%,
-    var(--bg-navy) 100%
+    rgba(9, 19, 33, 0.84) 0%,
+    rgba(9, 19, 33, 0.72) 50%,
+    rgba(9, 19, 33, 0.86) 100%
   );
 }
 
@@ -57,20 +58,20 @@
 
 .numVal {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
   line-height: 1;
-  color: var(--text-snow);
+  color: var(--on-dark-heading);
 }
 
 .numSuffix {
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 2vw, 1.35rem);
-  color: var(--accent-saffron);
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  color: var(--gold);
   font-weight: 700;
 }
 
 .numLabel {
   font-size: 0.9375rem;
-  color: var(--text-mist);
+  color: var(--on-dark-body);
 }

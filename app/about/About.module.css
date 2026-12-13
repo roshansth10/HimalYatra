@@ -198,9 +198,9 @@
 }
 
 .welfareItem p {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-ink-faint);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--on-dark-body);
 }
 
 /* Guide Team */

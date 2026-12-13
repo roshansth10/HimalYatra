@@ -20,50 +20,49 @@ const STATS: StatItem[] = [
 
 export default function NumbersOverlay() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [counts, setCounts] = useState<number[]>(STATS.map(() => 0));
-  const [started, setStarted] = useState(false);
+  // Start with real target numbers so content is ALWAYS accurate & visible even without JS/animation
+  const [counts, setCounts] = useState<number[]>(STATS.map((s) => s.target));
+  const animatedRef = useRef(false);
 
   useEffect(() => {
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isReduced) {
-      setCounts(STATS.map((s) => s.target));
-      return;
-    }
+    if (isReduced || animatedRef.current) return;
 
     const el = sectionRef.current;
     if (!el) return;
 
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          setStarted(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [started]);
-
-  useEffect(() => {
-    if (!started) return;
-    const duration = 1300;
-    const start = performance.now();
     let rafId = 0;
 
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCounts(STATS.map((s) => Math.round(s.target * eased)));
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !animatedRef.current) {
+          animatedRef.current = true;
+          obs.disconnect();
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [started]);
+          const duration = 1100;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCounts(STATS.map((s) => Math.max(1, Math.round(s.target * eased))));
+            if (progress < 1) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              setCounts(STATS.map((s) => s.target));
+            }
+          };
+          rafId = requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    obs.observe(el);
+    return () => {
+      obs.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <section ref={sectionRef} className={styles.numbersSection}>

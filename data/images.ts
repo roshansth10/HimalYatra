@@ -1,295 +1,133 @@
+import manifestRaw from "@/data/image-manifest.json";
+
+export interface ManifestImageEntry {
+  destinationSlug: string;
+  role: "hero" | "gallery" | "card";
+  localPath: string;
+  avifPath?: string;
+  variants?: Record<string, { webp: string; avif: string }>;
+  originalUrl: string;
+  sourcePageUrl: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  originalWidth: number;
+  originalHeight: number;
+  width: number;
+  height: number;
+  bytesWebp: number;
+  bytesAvif: number;
+  objectPosition: string;
+  dominantColor: string;
+  blurDataURL: string;
+  alt: string;
+  verified: boolean;
+}
+
 export interface ImageData {
   url: string;
+  avifUrl?: string;
   alt: string;
   caption?: string;
   photographer: string;
-  source: "Wikimedia Commons" | "Unsplash";
+  license: string;
+  licenseUrl: string;
+  source: "Wikimedia Commons";
   sourceUrl: string;
-  blurDataURL?: string;
+  width: number;
+  height: number;
+  objectPosition: string;
+  dominantColor: string;
+  blurDataURL: string;
 }
 
-// Dark Himalayan night-navy gradient placeholder
+export const imageManifest = manifestRaw as ManifestImageEntry[];
+
 export const FALLBACK_BLUR_DATA =
-  "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B1220'/%3E%3Cstop offset='100%25' stop-color='%2305080F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='16' height='10' fill='url(%23g)'/%3E%3C/svg%3E";
+  "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Crect width='16' height='10' fill='%23E8DCC4'/%3E%3C/svg%3E";
 
+function toImageData(entry: ManifestImageEntry): ImageData {
+  return {
+    url: entry.localPath,
+    avifUrl: entry.avifPath,
+    alt: entry.alt,
+    caption: entry.alt,
+    photographer: entry.author,
+    license: entry.license,
+    licenseUrl: entry.licenseUrl,
+    source: "Wikimedia Commons",
+    sourceUrl: entry.sourcePageUrl,
+    width: entry.width,
+    height: entry.height,
+    objectPosition: entry.objectPosition || "50% 45%",
+    dominantColor: entry.dominantColor || "#E8DCC4",
+    blurDataURL: entry.blurDataURL || FALLBACK_BLUR_DATA,
+  };
+}
+
+const manifestImages: Record<string, ImageData> = {};
+for (const entry of imageManifest) {
+  const baseName = entry.localPath.split("/").pop()?.replace(/\.webp$/, "") || entry.role;
+  manifestImages[`${entry.destinationSlug}:${baseName}`] = toImageData(entry);
+}
+
+export function getDestinationHero(slug: string): ImageData {
+  return (
+    manifestImages[`${slug}:hero`] ||
+    manifestImages["everest-base-camp-trek:hero"]
+  );
+}
+
+export function getDestinationCard(slug: string): ImageData {
+  return (
+    manifestImages[`${slug}:card`] ||
+    manifestImages[`${slug}:hero`] ||
+    manifestImages["everest-base-camp-trek:hero"]
+  );
+}
+
+export function getDestinationGallery(slug: string): ImageData[] {
+  return imageManifest
+    .filter((e) => e.destinationSlug === slug && e.role === "gallery")
+    .map(toImageData);
+}
+
+// Primary registry: every manifest entry keyed as "<slug>:<role|gallery-N>"
+// plus editorial convenience aliases backed strictly by verified manifest WebPs.
 export const siteImages: Record<string, ImageData> = {
-  // Hero & Big Atmospheric Mountain Frames
-  heroMountain: {
-    url: "/images/nepal/ama-dablam-dawn.jpg",
-    alt: "Ama Dablam peak glowing in golden first light at dawn in the Khumbu Himalaya, Nepal",
-    caption: "Ama Dablam (6,812 m) at first light above Pangboche",
-    photographer: "Wikimedia Commons Contributor",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Ama_dablam_during_sunrise.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  heroLayersPeak: {
-    url: "/images/nepal/island-peak-sunrise.jpg",
-    alt: "Sunrise illuminating the high Himalayan ridges from Island Peak, Khumbu, Nepal",
-    caption: "Looking across the Imja Valley at dawn",
-    photographer: "Wikimedia Commons Contributor",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Nepal_-_Island_Peak_-_007_-_Sunrise_on_Ama_Dablam_from_Island_Peak_(499215901).jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  heroMistyRidge: {
-    url: "/images/nepal/mountain-pass-flags.jpg",
-    alt: "High mountain pass trail in Nepal draped with Tibetan prayer flags against snow peaks",
-    caption: "Prayer flags at a high Himalayan pass",
-    photographer: "Wikimedia Commons Contributor",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Mountain_pass_2,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
+  ...manifestImages,
 
-  // Day on the Trail Progression (5 AM Dawn -> 12 PM Teahouse -> 2 PM Summit -> 9:30 PM Night)
-  trailDawn: {
-    url: "/images/nepal/ama-dablam-dawn.jpg",
-    alt: "Dawn light breaking over Ama Dablam in the Solukhumbu region of Nepal",
-    caption: "05:00 AM — Prayer bells fade as first light hits Ama Dablam",
-    photographer: "Wikimedia Commons Contributor",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Ama_dablam_during_sunrise.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  trailTeahouse: {
-    url: "/images/nepal/namche-bazaar.jpg",
-    alt: "Stone lodges and terraced amphitheater of Namche Bazaar at 3,440 meters in Khumbu, Nepal",
-    caption: "12:30 PM — Stone hearth, hot ginger tea, and dal bhat in Namche Bazaar (3,440 m)",
-    photographer: "stevehicks",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Namche_Bazaar_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  trailSummit: {
-    url: "/images/nepal/ebc-prayer-flags.jpg",
-    alt: "Five-colour prayer flags fluttering over glacial moraine at Everest Base Camp, Nepal",
-    caption: "02:15 PM — Beneath the Khumbu Icefall seracs at 5,364 meters",
-    photographer: "Wikimedia Commons Contributor",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Prayer_Flags_at_Everest_Base_Camp.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  trailNight: {
-    url: "/images/nepal/himalaya-night.jpg",
-    alt: "Milky Way stars shining above the dark Himalayan peaks of Nepal",
-    caption: "09:30 PM — Thin-air starlight above the Himalayan crest",
-    photographer: "Sunuwargr",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Tales_of_the_Wandering_Faithful.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
+  // Editorial & home section convenience aliases (verified manifest entries)
+  heroMountain: manifestImages["annapurna-circuit-trek:hero"],
+  heroLayersPeak: manifestImages["sarangkot-sunrise-hike:hero"],
+  heroMistyRidge: manifestImages["everest-base-camp-trek:gallery-2"],
+  trailDawn: manifestImages["ghorepani-poon-hill-trek:hero"],
+  trailTeahouse: manifestImages["everest-base-camp-trek:gallery-1"],
+  trailSummit: manifestImages["everest-base-camp-trek:hero"],
+  trailNight: manifestImages["trail-night-sky:hero"],
+  guideSherpa: manifestImages["everest-base-camp-trek:gallery-3"],
+  guideKhumbu: manifestImages["langtang-valley-trek:gallery-2"],
+  porterArchive: manifestImages["manaslu-circuit-trek:gallery-2"],
 
-  // Guides & People Portraits (Real Himalayan Subjects)
-  guideSherpa: {
-    url: "/images/nepal/sherpa-guide.jpg",
-    alt: "Veteran Nepali Sherpa mountain guide in the high Himalaya",
-    caption: "Born on the trail, leading with quiet precision",
-    photographer: "Wikimedia Commons Contributor",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sherpa_guide.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  guideKhumbu: {
-    url: "/images/nepal/sherpa-machhermo.jpg",
-    alt: "Sherpa resident in Machhermo above the Gokyo valley, Khumbu, Nepal",
-    caption: "Life at 4,470 meters in the Machhermo valley",
-    photographer: "Vyacheslav Argenberg",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Luza,_Machhermo,_Sherpa_boy,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  porterArchive: {
-    url: "/images/nepal/porters-archive.jpg",
-    alt: "Himalayan porters and mountain travelers on a high trail in Nepal",
-    caption: "Generations of Himalayan trail stewardship",
-    photographer: "Wikimedia Commons Archive",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Round_Kangchenjunga;_a_narrative_of_mountain_travel_and_exploration_(1903)_(14793533563).jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-
-  // Exact Trail & Destination Photography
-  everestBaseCamp: {
-    url: "/images/nepal/everest-kala-patthar.jpg",
-    alt: "Mount Everest (8,849 m), Nuptse, and the Khumbu Glacier viewed from Kala Patthar, Nepal",
-    caption: "Chomolungma / Sagarmatha (8,849 m) from Kala Patthar",
-    photographer: "Matheus Hobold Sovernigo",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Mount_Everest_from_Kala_Patthar.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  annapurnaCircuit: {
-    url: "/images/nepal/thorong-la-manang.jpg",
-    alt: "High alpine trail climbing toward Thorong La Pass in Manang, Annapurna Conservation Area, Nepal",
-    caption: "Approaching Thorong La Pass (5,416 m) above Manang",
-    photographer: "Anil Bhatta",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:On_the_way_to_Thorang_La_Pass,_Manang_-_Annapurna_Conservation_Area,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  annapurnaBaseCamp: {
-    url: "/images/nepal/machapuchare.jpg",
-    alt: "Sacred fluted peak of Machapuchare in the Annapurna massif, Nepal",
-    caption: "Machapuchare (6,993 m) guarding the Annapurna Sanctuary",
-    photographer: "Vyacheslav Argenberg",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Machapuchare,_Annapurna_massif,_Nepal,_Himalaya.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  gokyoLakes: {
-    url: "/images/nepal/gokyo-lakes.jpg",
-    alt: "Turquoise glacial Gokyo Lake and Gokyo settlement viewed from Gokyo Ri, Nepal",
-    caption: "Gokyo Dudh Pokhari (4,750 m) from Gokyo Ri",
-    photographer: "Vyacheslav Argenberg",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Gokyo_Ri_summit,_Gokyo_Lake,_Nepal,_Himalayas.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  langtangValley: {
-    url: "/images/nepal/langtang-kyanjin.jpg",
-    alt: "Kyanjin Gompa stone village nestled beneath snow-covered Langtang peaks, Nepal",
-    caption: "Kyanjin Gompa (3,870 m) in the Valley of Glaciers",
-    photographer: "Yash Bhattarai",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Kyanjin_Gumba.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  manasluCircuit: {
-    url: "/images/nepal/manaslu.jpg",
-    alt: "Mount Manaslu (8,163 m) towering above stone terraced hills in Gorkha, Nepal",
-    caption: "Mount Manaslu (8,163 m) — Mountain of the Spirit",
-    photographer: "Thapaliyashreeram",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Manaslu-mountain-nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  upperMustang: {
-    url: "/images/nepal/upper-mustang.jpg",
-    alt: "Ancient walled city of Lo Manthang and eroded ochre cliffs in Upper Mustang, Nepal",
-    caption: "Lo Manthang (3,840 m) in the rain-shadow of Upper Mustang",
-    photographer: "Safalphotos",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Lo_Manthang,_Upper_Mustang,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  mardiHimal: {
-    url: "/images/nepal/machapuchare.jpg",
-    alt: "Mardi Himal ridge leading directly toward Machapuchare in Nepal",
-    caption: "Mardi Himal High Camp beneath Machapuchare",
-    photographer: "Vyacheslav Argenberg",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Machapuchare,_Annapurna_massif,_Nepal,_Himalaya.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  tilichoLake: {
-    url: "/images/nepal/thorong-la-manang.jpg",
-    alt: "High alpine Manang corridor leading to Tilicho Lake in Nepal",
-    caption: "High Manang trail toward Tilicho Lake (4,919 m)",
-    photographer: "Anil Bhatta",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:On_the_way_to_Thorang_La_Pass,_Manang_-_Annapurna_Conservation_Area,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  poonHill: {
-    url: "/images/nepal/pokhara-annapurna.jpg",
-    alt: "Panoramic view of the Annapurna Himal and Machapuchare at golden hour in Nepal",
-    caption: "Annapurna & Machapuchare skyline",
-    photographer: "Vyacheslav Argenberg",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Pokhara,_Annapurna_Himal,_Machhapuchchhre,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  raraLake: {
-    url: "/images/nepal/rara-lake.jpg",
-    alt: "Calm blue waters of Rara Lake framed by pine hills in Mugu, Western Nepal",
-    caption: "Rara Lake (2,990 m) in remote western Nepal",
-    photographer: "Prabeshsdev",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Heavenly_Rara_Lake_-_edited_2.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  upperDolpo: {
-    url: "/images/nepal/phoksundo-dolpo.jpg",
-    alt: "Deep turquoise Shey Phoksundo Lake and steep cliffs in Dolpo, Nepal",
-    caption: "Shey Phoksundo Lake (3,611 m) in Upper Dolpo",
-    photographer: "Heema Rai",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Lake_Phoksundo_in_Dolpo,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-
-  // Cultural, Heritage & Wildlife
-  boudhanath: {
-    url: "/images/nepal/boudhanath.jpg",
-    alt: "White dome and golden spire of Boudhanath Stupa with prayer flags in Kathmandu, Nepal",
-    caption: "Boudhanath Stupa — Kathmandu Valley",
-    photographer: "Nabin K. Sapkota",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Boudha_Stupa_2018_04.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  pashupatinath: {
-    url: "/images/nepal/pashupatinath.jpg",
-    alt: "Hindu sadhu at sacred Pashupatinath Temple in Kathmandu, Nepal",
-    caption: "Pashupatinath Temple on the Bagmati River",
-    photographer: "Luca Galuzzi",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sadu_Kathmandu_Pashupatinath_2006_Luca_Galuzzi.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  kathmanduDurbar: {
-    url: "/images/nepal/patan-durbar.jpg",
-    alt: "Historic brick pagodas and Taleju bell in Kathmandu Valley Durbar Square at dusk, Nepal",
-    caption: "Ancient Malla courtyards of the Kathmandu Valley",
-    photographer: "Shadow Ayush",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Big_Bell,_Patan_Durbar_Square_in_the_evening.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  bhaktapur: {
-    url: "/images/nepal/bhaktapur.jpg",
-    alt: "Terracotta brick plazas and carved pagoda temples of Bhaktapur Durbar Square, Nepal",
-    caption: "Bhaktapur Durbar Square — Medieval City of Devotees",
-    photographer: "Nabin K. Sapkota",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Bhaktapur_Durbar_Square_2018_13.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  patan: {
-    url: "/images/nepal/patan-durbar.jpg",
-    alt: "Patan Durbar Square stone temples illuminated at dusk in Lalitpur, Nepal",
-    caption: "Patan Durbar Square (Lalitpur) at twilight",
-    photographer: "Shadow Ayush",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Big_Bell,_Patan_Durbar_Square_in_the_evening.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  pokharaPhewa: {
-    url: "/images/nepal/pokhara-annapurna.jpg",
-    alt: "Pokhara valley and Phewa Lake beneath the Annapurna and Machapuchare peaks, Nepal",
-    caption: "Pokhara Valley beneath the Annapurna crest",
-    photographer: "Vyacheslav Argenberg",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Pokhara,_Annapurna_Himal,_Machhapuchchhre,_Nepal.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  chitwanSafari: {
-    url: "/images/nepal/chitwan-rhino.jpg",
-    alt: "Greater one-horned rhinoceros in Chitwan National Park, Nepal",
-    caption: "Greater One-Horned Rhinoceros in Chitwan",
-    photographer: "Charles J. Sharp",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Indian_rhinoceros_(Rhinoceros_unicornis)_6.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
-  lumbiniBirthplace: {
-    url: "/images/nepal/lumbini-maya-devi.jpg",
-    alt: "Maya Devi Temple and sacred reflection pond at Lumbini, birthplace of Buddha in Nepal",
-    caption: "Maya Devi Temple — Lumbini Sacred Garden",
-    photographer: "Rangan Datta Wiki",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Lumbini_Maya_Devi_Temple_1.jpg",
-    blurDataURL: FALLBACK_BLUR_DATA,
-  },
+  // Legacy destination key aliases (all resolved to unique destination manifest heroes)
+  everestBaseCamp: manifestImages["everest-base-camp-trek:hero"],
+  annapurnaCircuit: manifestImages["annapurna-circuit-trek:hero"],
+  annapurnaBaseCamp: manifestImages["annapurna-base-camp-trek:hero"],
+  gokyoLakes: manifestImages["gokyo-lakes-trek:hero"],
+  langtangValley: manifestImages["langtang-valley-trek:hero"],
+  manasluCircuit: manifestImages["manaslu-circuit-trek:hero"],
+  upperMustang: manifestImages["upper-mustang-trek:hero"],
+  mardiHimal: manifestImages["mardi-himal-trek:hero"],
+  tilichoLake: manifestImages["tilicho-lake-trek:hero"],
+  poonHill: manifestImages["ghorepani-poon-hill-trek:hero"],
+  raraLake: manifestImages["rara-lake-trek:hero"],
+  upperDolpo: manifestImages["upper-dolpo-trek:hero"],
+  boudhanath: manifestImages["boudhanath-stupa:hero"],
+  pashupatinath: manifestImages["pashupatinath-temple:hero"],
+  kathmanduDurbar: manifestImages["kathmandu-durbar-square:hero"],
+  bhaktapur: manifestImages["bhaktapur-durbar-square:hero"],
+  patan: manifestImages["patan-durbar-square:hero"],
+  pokharaPhewa: manifestImages["pokhara-phewa-lake-retreat:hero"],
+  chitwanSafari: manifestImages["chitwan-national-park-safari:hero"],
+  lumbiniBirthplace: manifestImages["lumbini-sacred-birthplace:hero"],
 };

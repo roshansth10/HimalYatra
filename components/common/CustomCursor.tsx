@@ -1,57 +1,133 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
 
+import React, { useEffect, useRef, useState } from "react";
+import { useSmoothScroll } from "@/components/animations/SmoothScrollProvider";
+
+/**
+ * Hand-drawn SVG compass cursor for desktop fine-pointer only.
+ * Runs inside the unified gsap.ticker loop provided by SmoothScrollProvider.
+ * Disabled completely on touch devices and prefers-reduced-motion.
+ */
 export default function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const [cursorText, setCursorText] = useState("");
-  const [isActive, setIsActive] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  const { subscribeFrame } = useSmoothScroll();
 
   useEffect(() => {
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    const isFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isTouch || isReduced) return;
-    setIsVisible(true);
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring) return;
-    const xDotTo = gsap.quickTo(dot, "x", { duration: 0.1, ease: "power3" });
-    const yDotTo = gsap.quickTo(dot, "y", { duration: 0.1, ease: "power3" });
-    const xRingTo = gsap.quickTo(ring, "x", { duration: 0.28, ease: "power2.out" });
-    const yRingTo = gsap.quickTo(ring, "y", { duration: 0.28, ease: "power2.out" });
-    const handleMouseMove = (e: MouseEvent) => {
-      xDotTo(e.clientX); yDotTo(e.clientY); xRingTo(e.clientX); yRingTo(e.clientY);
-      const target = e.target as HTMLElement | null;
-      const cursorTarget = target?.closest("[data-cursor]") as HTMLElement | null;
-      if (cursorTarget) {
-        setCursorText(cursorTarget.getAttribute("data-cursor") || "");
-        setIsActive(true);
-      } else {
-        const isClickable = target?.closest("a, button, input, select, textarea, [role='button']");
-        if (isClickable) { setCursorText(""); setIsActive(true); }
-        else { setCursorText(""); setIsActive(false); }
+    if (!isFine || isReduced) return;
+    setEnabled(true);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const wrap = wrapRef.current;
+    const pill = pillRef.current;
+    if (!wrap || !pill) return;
+
+    const target = { x: -100, y: -100 };
+    const current = { x: -100, y: -100 };
+    let visible = false;
+    let lastLabel = "";
+    let lastActive = false;
+
+    const onMove = (e: MouseEvent) => {
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (!visible) {
+        current.x = e.clientX;
+        current.y = e.clientY;
+        visible = true;
+        wrap.style.opacity = "1";
+      }
+
+      const el = e.target as HTMLElement | null;
+      const tagged = el?.closest("[data-cursor]") as HTMLElement | null;
+      let nextLabel = "";
+      let nextActive = false;
+
+      if (tagged) {
+        nextLabel = tagged.getAttribute("data-cursor") || "View";
+        nextActive = true;
+      } else if (el?.closest("a, button, [role='button']")) {
+        nextLabel = "Open";
+        nextActive = true;
+      }
+
+      if (nextLabel !== lastLabel) {
+        lastLabel = nextLabel;
+        pill.textContent = nextLabel;
+      }
+      if (nextActive !== lastActive) {
+        lastActive = nextActive;
+        wrap.classList.toggle("cursor-active", nextActive);
       }
     };
-    const handleMouseLeave = () => gsap.to([dot, ring], { opacity: 0, duration: 0.2 });
-    const handleMouseEnter = () => gsap.to([dot, ring], { opacity: 1, duration: 0.2 });
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
+
+    const onLeave = () => {
+      visible = false;
+      wrap.style.opacity = "0";
     };
-  }, []);
-  if (!isVisible) return null;
+
+    const onEnter = () => {
+      visible = true;
+      wrap.style.opacity = "1";
+    };
+
+    const unsub = subscribeFrame(() => {
+      if (!visible) return;
+      current.x += (target.x - current.x) * 0.22;
+      current.y += (target.y - current.y) * 0.22;
+      wrap.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) translate(-50%, -50%)`;
+    });
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("mouseenter", onEnter);
+
+    return () => {
+      unsub();
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mouseenter", onEnter);
+    };
+  }, [enabled, subscribeFrame]);
+
+  if (!enabled) return null;
+
   return (
-    <>
-      <div ref={dotRef} className="custom-cursor-dot" />
-      <div ref={ringRef} className={`custom-cursor-ring ${isActive ? "cursor-active" : ""}`}>
-        {cursorText}
-      </div>
-    </>
+    <div
+      ref={wrapRef}
+      className="custom-cursor-wrap"
+      aria-hidden="true"
+      style={{ opacity: 0 }}
+    >
+      {/* Hand-drawn expedition compass rose */}
+      <svg
+        className="custom-cursor-compass"
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="16"
+          cy="16"
+          r="12.5"
+          fill="#F3EAD8"
+          fillOpacity="0.88"
+          stroke="#1B1A3A"
+          strokeWidth="1.8"
+          strokeDasharray="3 2"
+        />
+        {/* North needle in vermilion */}
+        <path d="M16 5L19 16H13L16 5Z" fill="#E2442B" />
+        {/* South needle in indigo ink */}
+        <path d="M16 27L13 16H19L16 27Z" fill="#1B1A3A" />
+        <circle cx="16" cy="16" r="2.2" fill="#F4A21B" stroke="#1B1A3A" strokeWidth="1.2" />
+      </svg>
+      <span ref={pillRef} className="custom-cursor-pill" />
+    </div>
   );
 }

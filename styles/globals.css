@@ -1,66 +1,139 @@
 /* =========================================================================
-   HIMAL YATRA — MOBILE-FIRST DARK CINEMA DESIGN SYSTEM
-   "A short film about the Himalaya that happens to be a website."
+   HIMAL YATRA — REFINED EDITORIAL DESIGN SYSTEM
+   Deep Navy + Warm Ivory + Alpine Gold
+   Clean, spacious, WCAG AA contrast across every light and dark surface.
+   Zero global noise overlays.
    ========================================================================= */
 
 :root {
-  /* Core Dark Cinema Palette */
-  --bg-void: #05080F;
-  --bg-navy: #0B1220;
-  --bg-navy-elevated: #111A2E;
-  --bg-navy-glass: rgba(11, 18, 32, 0.86);
+  /* Core Brand Palette — Deep Navy, Warm Ivory & Alpine Gold */
+  --navy-deep: #091321;
+  --navy-mid: #101E33;
+  --navy-elevated: #162740;
+  --ivory: #F6F1E7;
+  --ivory-soft: #EDE5D6;
+  --snow: #FFFFFF;
 
-  /* Typography Ink */
-  --text-snow: #F5F7FA;
-  --text-mist: #B4C0D0;
-  --text-ash: #7A889B;
-  --border-hairline: rgba(245, 247, 250, 0.14);
-  --border-strong: rgba(245, 247, 250, 0.28);
+  /* Explicit Foreground Tokens — On Dark Surfaces (WCAG AAA / AA) */
+  --on-dark-heading: #F7F2E8;      /* 16.2:1 on #091321 */
+  --on-dark-body: #D2DAE4;         /* 12.6:1 on #091321 */
+  --on-dark-muted: #9BA8B8;        /*  7.3:1 on #091321 */
+  --on-dark-border: rgba(247, 242, 232, 0.14);
+  --on-dark-border-strong: rgba(247, 242, 232, 0.28);
 
-  /* Single Warm Accent */
-  --accent-saffron: #E8A33D;
-  --accent-saffron-hover: #F0B254;
-  --accent-saffron-glow: rgba(232, 163, 61, 0.28);
+  /* Explicit Foreground Tokens — On Light Ivory Surfaces (WCAG AAA / AA) */
+  --on-light-heading: #102033;     /* 14.6:1 on #F6F1E7 */
+  --on-light-body: #324154;        /*  9.2:1 on #F6F1E7 */
+  --on-light-muted: #566577;       /*  5.4:1 on #F6F1E7 */
+  --on-light-border: rgba(16, 32, 51, 0.14);
+  --on-light-border-strong: rgba(16, 32, 51, 0.30);
 
-  /* Five-Colour Prayer Flag (Lungta) — Intentional Details Only */
+  /* Alpine Gold Accent & Cultural Details */
+  --gold: #E49B35;                 /* 8.3:1 with #102033 ink; 8.1:1 on #091321 */
+  --gold-hover: #EEAC4B;
+  --gold-on-light: #96590A;        /* 5.4:1 AA readable accent on #F6F1E7 ivory */
+  --gold-soft: rgba(228, 155, 53, 0.16);
+
+  /* Subtle Prayer-Flag Accents (Lungta) */
   --flag-blue: #1D4ED8;
   --flag-white: #F8FAFC;
-  --flag-red: #CC3B2F;
-  --flag-green: #2E7D5B;
-  --flag-yellow: #E8A33D;
+  --flag-red: #C8402C;
+  --flag-green: #2B7A5B;
+  --flag-yellow: #E49B35;
 
-  /* Expressive Display + Quiet Sans (2 Families Max) */
+  /* Unified Typography System (3 Refined Families) */
   --font-display: var(--font-fraunces, "Fraunces", Georgia, serif);
-  --font-sans: var(--font-plus-jakarta, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-jakarta, "Plus Jakarta Sans", system-ui, -apple-system, sans-serif);
+  --font-body: var(--font-sans);
+  --font-devanagari: var(--font-noto-devanagari, "Noto Serif Devanagari", Georgia, serif);
+  --font-nepali: var(--font-devanagari);
+  --font-mono: var(--font-sans);
 
-  /* Fluid Spacing Scale (clamp-based, mobile-first) */
-  --space-2xs: clamp(0.25rem, 0.5vw, 0.5rem);
-  --space-xs: clamp(0.5rem, 1vw, 0.75rem);
-  --space-sm: clamp(0.75rem, 1.5vw, 1.25rem);
-  --space-md: clamp(1rem, 2.5vw, 2rem);
-  --space-lg: clamp(1.5rem, 4vw, 3.5rem);
-  --space-xl: clamp(2.5rem, 6vw, 5.5rem);
-  --space-2xl: clamp(4rem, 10vw, 9rem);
+  /* Controlled Editorial Spacing Scale */
+  --space-2xs: 0.35rem;
+  --space-xs: 0.65rem;
+  --space-sm: 1rem;
+  --space-md: clamp(1.25rem, 2.2vw, 1.85rem);
+  --space-lg: clamp(2rem, 3.8vw, 3.25rem);
+  --space-xl: clamp(3rem, 5.5vw, 4.75rem);
+  --space-2xl: clamp(4rem, 7.5vw, 6.25rem);
 
-  /* Fluid Type Scale */
-  --type-hero: clamp(3rem, 14vw, 12rem);
-  --type-section: clamp(2rem, 8vw, 6rem);
-  --type-subhead: clamp(1.35rem, 3.5vw, 2.5rem);
-  --type-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --type-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  /* Balanced Responsive Type Scale */
+  --type-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --type-small: 0.9375rem;
+  --type-label: 0.8125rem;
 
-  /* Layout */
-  --gutter: clamp(1rem, 4vw, 3.5rem);
-  --container-max: 90rem; /* 1440px */
+  /* Containers & Navigation Offset */
+  --gutter: clamp(1.125rem, 4vw, 3.25rem);
+  --container-max: 82rem;      /* 1312px — balanced editorial measure */
+  --container-narrow: 64rem;
   --container-prose: 46rem;
+  --nav-height: 76px;
 
   /* Motion */
-  --ease-film: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-film: var(--ease-editorial);
+  --ease-poster: var(--ease-editorial);
+
+  /* =========================================================================
+     Semantic Compatibility Aliases (Preserves Inner Pages & Existing Modules)
+     - Dark-section legacy vars (--bg-void/--bg-navy/--text-snow) map to Deep Navy + Ivory text.
+     - Light-page legacy vars (--color-paper/--color-ink/--paper/--ink) map to Warm Ivory + Deep Navy text.
+     ========================================================================= */
+  --bg-void: var(--navy-deep);
+  --bg-navy: var(--navy-mid);
+  --bg-navy-elevated: var(--navy-elevated);
+  --text-snow: var(--on-dark-heading);
+  --text-mist: var(--on-dark-body);
+  --text-ash: var(--on-dark-muted);
+  --border-hairline: var(--on-dark-border);
+  --border-strong: var(--on-dark-border-strong);
+  --accent-saffron: var(--gold);
+  --accent-saffron-hover: var(--gold-hover);
+
+  /* Light Inner Pages (Destinations, About, Blog, Contact, Book, Credits) */
+  --paper: var(--ivory);
+  --paper-deep: var(--ivory-soft);
+  --ink: var(--on-light-heading);
+  --ink-muted: var(--on-light-body);
+  --ink-soft: var(--on-light-muted);
+  --saffron: var(--gold);
+  --saffron-hover: var(--gold-hover);
+  --vermilion: #C8402C;
+  --turquoise: #258A85;
+  --rule: var(--on-light-border);
+  --rule-strong: var(--on-light-border-strong);
+
+  --color-paper: var(--ivory);
+  --color-paper-light: var(--ivory-soft);
+  --color-paper-dark: var(--navy-deep);
+  --color-paper-border: var(--on-light-border);
+  --color-ink: var(--on-light-heading);
+  --color-ink-muted: var(--on-light-body);
+  --color-ink-faint: var(--on-light-muted);
+  --color-ink-border: var(--on-dark-border);
+  --color-glacier: #258A85;
+  --color-glacier-deep: #1A6965;
+  --color-glacier-soft: rgba(37, 138, 133, 0.14);
+  --color-marigold: var(--gold);
+  --color-marigold-hover: var(--gold-hover);
+  --color-marigold-glow: rgba(228, 155, 53, 0.25);
+  --color-prayer-red: #C8402C;
+  --color-prayer-red-soft: rgba(200, 64, 44, 0.14);
+  --color-moss: #2B7A5B;
+  --color-moss-soft: rgba(43, 122, 91, 0.14);
+  --color-snow: #FFFFFF;
+  --font-serif: var(--font-display);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --transition-fast: 0.2s var(--ease-editorial);
+  --transition-medium: 0.35s var(--ease-editorial);
 }
 
 /* =========================================================================
-   Reset & Mobile-First Base
+   Reset & Base
    ========================================================================= */
 
 *, *::before, *::after {
@@ -70,42 +143,54 @@
 }
 
 html {
-  font-size: 16px; /* Never below 16px to prevent iOS input zoom */
-  background-color: var(--bg-void);
-  color: var(--text-snow);
+  font-size: 16px;
+  background-color: var(--navy-deep);
+  color: var(--on-light-heading);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  scroll-padding-top: 96px;
 }
 
 body {
   min-height: 100svh;
   position: relative;
   overflow-x: clip;
-  background-color: var(--bg-navy);
-  color: var(--text-snow);
+  background-color: var(--ivory);
+  color: var(--on-light-heading);
   font-size: var(--type-body);
   line-height: 1.65;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Subtle Film Grain & Vignette — Desktop Only for Low-End Mobile Performance */
-@media (min-width: 768px) {
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9990;
-    opacity: 0.032;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+/* =========================================================================
+   Accessibility: Skip Link & Crisp Focus-Visible
+   ========================================================================= */
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--gold);
+  color: var(--on-light-heading);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(9, 19, 33, 0.28);
+  transition: top 0.18s ease;
 }
 
-/* Accessibility Focus & Touch Press Feedback */
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--on-light-heading);
+  outline-offset: 3px;
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent-saffron);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -122,30 +207,25 @@ button {
   cursor: pointer;
 }
 
-button:active,
-a:active {
-  transform: scale(0.97);
-}
-
-img, video {
-  max-width: 100%;
-  height: auto;
+img, svg {
   display: block;
 }
 
-/* Prevent iOS zoom on inputs */
-input, select, textarea {
-  font-size: 16px;
-  font-family: inherit;
-}
-
 /* =========================================================================
-   Layout Containers
+   Shared Layout Containers
    ========================================================================= */
 
-.wrap {
+.wrap,
+.site-container {
   width: 100%;
   max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -158,191 +238,186 @@ input, select, textarea {
 }
 
 /* =========================================================================
-   Typography & Hand-Made Ink Accents
+   Refined Shared UI Elements
    ========================================================================= */
-
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(245, 247, 250, 0.35);
-}
-
-.devanagari-ghost {
-  font-weight: 700;
-  color: rgba(245, 247, 250, 0.045);
-  user-select: none;
-  pointer-events: none;
-  line-height: 0.9;
-}
 
 .hand-note {
   font-family: var(--font-display);
   font-style: italic;
-  color: var(--accent-saffron);
-  letter-spacing: 0.01em;
+  font-size: 1rem;
+  color: var(--gold);
 }
 
-/* Dhaka-fabric subtle woven divider */
-.dhaka-divider {
-  width: 100%;
-  height: 6px;
-  opacity: 0.45;
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--flag-red) 0 4px,
-    transparent 4px 8px,
-    var(--accent-saffron) 8px 12px,
-    transparent 12px 16px,
-    var(--text-snow) 16px 18px,
-    transparent 18px 24px
-  );
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-on-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-/* =========================================================================
-   Hand-Crafted Buttons (Not generic rounded amber pills)
-   ========================================================================= */
+.altitude-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  background-color: rgba(9, 19, 33, 0.84);
+  color: var(--on-dark-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
 
-.btn-ink {
-  position: relative;
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 54px;
-  width: 100%;
-  padding: 0.95rem 1.75rem;
-  background-color: var(--accent-saffron);
-  color: var(--bg-void);
+  gap: 0.55rem;
+  min-height: 50px;
+  padding: 0.8rem 1.65rem;
+  background-color: var(--gold);
+  color: var(--on-light-heading) !important;
   font-family: var(--font-sans);
-  font-size: 1rem;
   font-weight: 700;
+  font-size: 0.9375rem;
   letter-spacing: 0.02em;
-  border-radius: 3px 8px 4px 10px; /* Slightly irregular hand-cut ink edge */
-  box-shadow: 4px 4px 0 rgba(245, 247, 250, 0.18);
-  transition: transform 0.18s var(--ease-film), background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-@media (min-width: 640px) {
-  .btn-ink {
-    width: auto;
-  }
+  border-radius: 6px;
+  transition: transform 0.18s var(--ease-editorial), background-color 0.18s ease, box-shadow 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-ink:hover {
-    background-color: var(--accent-saffron-hover);
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 rgba(245, 247, 250, 0.26);
+  .btn-primary:hover {
+    background-color: var(--gold-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(9, 19, 33, 0.18);
   }
 }
 
-.btn-ink:active {
-  transform: scale(0.97) translate(1px, 1px);
-  box-shadow: 2px 2px 0 rgba(245, 247, 250, 0.14);
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1.45rem;
+  background-color: transparent;
+  color: var(--on-light-heading);
+  border: 1.5px solid var(--on-light-border-strong);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-editorial);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    border-color: var(--on-light-heading);
+    background-color: rgba(16, 32, 51, 0.05);
+    transform: translateY(-1px);
+  }
+}
+
+/* Editorial underline link — inherits parent contrast on both dark & light sections */
 .btn-prayer-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  min-height: 48px;
-  padding: 0.75rem 0.25rem;
-  color: var(--text-snow);
+  gap: 0.45rem;
+  min-height: 44px;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  border-bottom: 1.5px solid var(--gold);
+  padding-bottom: 2px;
+  transition: color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
 }
 
-.btn-prayer-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 4px;
-  height: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .btn-prayer-link:hover {
+    opacity: 0.82;
+  }
+}
+
+/* Subtle Prayer-Flag Divider */
+.dhaka-divider {
+  width: 100%;
+  height: 3px;
   background: linear-gradient(
     90deg,
     var(--flag-blue) 0% 20%,
-    var(--flag-white) 20% 40%,
+    var(--ivory-soft) 20% 40%,
     var(--flag-red) 40% 60%,
     var(--flag-green) 60% 80%,
     var(--flag-yellow) 80% 100%
   );
-  transform-origin: left;
-  transform: scaleX(0.38);
-  transition: transform 0.35s var(--ease-film);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-prayer-link:hover::after {
-    transform: scaleX(1);
-  }
-}
-
-.btn-prayer-link:active::after {
-  transform: scaleX(1);
+  opacity: 0.85;
 }
 
 /* =========================================================================
-   Custom Cursor — Desktop Pointer Fine Only
+   Subtle Custom Cursor (Desktop Fine-Pointer Only)
    ========================================================================= */
 
-.custom-cursor-dot,
-.custom-cursor-ring {
+.custom-cursor-wrap {
   display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .custom-cursor-dot {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 7px;
-    height: 7px;
-    background-color: var(--accent-saffron);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-  }
-
-  .custom-cursor-ring {
+  .custom-cursor-wrap {
     display: flex;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 34px;
-    height: 34px;
-    border: 1px solid rgba(232, 163, 61, 0.75);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
     align-items: center;
     justify-content: center;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+
+  .custom-cursor-compass {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s var(--ease-editorial), opacity 0.18s ease;
+  }
+
+  .custom-cursor-wrap.cursor-active .custom-cursor-compass {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+
+  .custom-cursor-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    height: 30px;
+    padding: 0 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--gold);
+    color: var(--on-light-heading);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--bg-void);
-    transition: width 0.25s var(--ease-film), height 0.25s var(--ease-film), background-color 0.25s ease;
+    box-shadow: 0 4px 14px rgba(9, 19, 33, 0.22);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: transform 0.2s var(--ease-editorial), opacity 0.16s ease;
+    white-space: nowrap;
   }
 
-  .custom-cursor-ring.cursor-active {
-    width: 72px;
-    height: 72px;
-    background-color: rgba(232, 163, 61, 0.92);
-    border-color: var(--accent-saffron);
+  .custom-cursor-wrap.cursor-active .custom-cursor-pill {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -358,111 +433,7 @@ input, select, textarea {
     scroll-behavior: auto !important;
   }
 
-  body::after,
-  .custom-cursor-dot,
-  .custom-cursor-ring {
+  .custom-cursor-wrap {
     display: none !important;
   }
-}
-
-/* =========================================================================
-   Internal Pages Cohesive Dark-Cinema Token Aliases & Utilities
-   ========================================================================= */
-
-:root {
-  --color-paper: var(--bg-navy);
-  --color-paper-light: var(--bg-navy-elevated);
-  --color-paper-dark: var(--bg-void);
-  --color-paper-border: var(--border-hairline);
-  --color-ink: var(--text-snow);
-  --color-ink-muted: var(--text-mist);
-  --color-ink-faint: var(--text-ash);
-  --color-ink-border: var(--border-hairline);
-  --color-glacier: var(--accent-saffron);
-  --color-glacier-deep: var(--accent-saffron);
-  --color-glacier-soft: rgba(232, 163, 61, 0.14);
-  --color-marigold: var(--accent-saffron);
-  --color-marigold-hover: var(--accent-saffron-hover);
-  --color-marigold-glow: var(--accent-saffron-glow);
-  --color-prayer-red: var(--flag-red);
-  --color-prayer-red-soft: rgba(204, 59, 47, 0.16);
-  --color-moss: var(--flag-green);
-  --color-moss-soft: rgba(46, 125, 91, 0.18);
-  --color-snow: var(--text-snow);
-  --font-serif: var(--font-display);
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-pill: 9999px;
-  --transition-fast: 0.2s var(--ease-film);
-  --transition-medium: 0.35s var(--ease-film);
-  --container-narrow: 64rem;
-}
-
-.site-container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.site-container-narrow {
-  width: 100%;
-  max-width: var(--container-narrow);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-saffron);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.altitude-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  padding: 0.25rem 0.6rem;
-  background: rgba(5, 8, 15, 0.8);
-  border: 1px solid var(--border-strong);
-  color: var(--accent-saffron);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  min-height: 52px;
-  padding: 0.9rem 1.65rem;
-  background-color: var(--accent-saffron);
-  color: var(--bg-void) !important;
-  font-weight: 700;
-  font-size: 0.9375rem;
-  border-radius: 3px 8px 4px 10px;
-  transition: transform 0.16s var(--ease-film), background-color 0.2s ease;
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  min-height: 50px;
-  padding: 0.85rem 1.5rem;
-  background: transparent;
-  color: var(--text-snow);
-  border: 1px solid var(--border-strong);
-  border-radius: 3px 8px 3px 8px;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  transition: border-color 0.2s ease, transform 0.16s var(--ease-film);
 }

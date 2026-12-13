@@ -5,7 +5,7 @@ export const siteConfig = {
   description:
     "Award-level trekking, high-altitude expeditions, and transformative cultural tours across the Nepal Himalayas. Certified sherpa guides, ethical porter welfare, and low-impact sustainable journeys.",
   url: "https://himalyatra.com",
-  ogImage: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+  ogImage: "/images/nepal/everest-base-camp-trek/hero.webp",
   contact: {
     email: "expeditions@himalyatra.com",
     phone: "+977 1 4700892",

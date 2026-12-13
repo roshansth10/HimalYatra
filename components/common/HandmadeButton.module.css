@@ -3,15 +3,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 54px;
+  gap: 0.65rem;
+  min-height: 50px;
   width: 100%;
-  padding: 0.95rem 1.75rem;
+  padding: 0.85rem 1.65rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  letter-spacing: 0.015em;
-  transition: transform 0.16s var(--ease-film), background-color 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+  transition: transform 0.18s var(--ease-editorial), background-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 
@@ -22,30 +23,29 @@
 }
 
 .btnSaffron {
-  background-color: var(--accent-saffron);
-  color: var(--bg-void);
-  border-radius: 3px 9px 4px 11px;
-  box-shadow: 4px 4px 0 rgba(245, 247, 250, 0.2);
+  background-color: var(--gold);
+  color: var(--on-light-heading);
+  box-shadow: 0 6px 20px rgba(9, 19, 33, 0.22);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btnSaffron:hover:not(:disabled) {
-    background-color: var(--accent-saffron-hover);
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 rgba(245, 247, 250, 0.28);
+    background-color: var(--gold-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(9, 19, 33, 0.28);
   }
 }
 
 .btnSaffron:active:not(:disabled) {
-  transform: scale(0.97) translate(1px, 1px);
-  box-shadow: 2px 2px 0 rgba(245, 247, 250, 0.14);
+  transform: translateY(0);
 }
 
 .btnPrayer {
   background-color: transparent;
-  color: var(--text-snow);
-  padding-inline: 0.5rem;
+  color: var(--on-dark-heading);
+  padding-inline: 0.25rem;
   justify-content: flex-start;
+  border-radius: 0;
 }
 
 @media (min-width: 640px) {
@@ -60,18 +60,11 @@
   left: 0;
   right: 0;
   bottom: 6px;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--flag-blue) 0% 20%,
-    var(--flag-white) 20% 40%,
-    var(--flag-red) 40% 60%,
-    var(--flag-green) 60% 80%,
-    var(--flag-yellow) 80% 100%
-  );
+  height: 1.5px;
+  background-color: var(--gold);
   transform-origin: left;
-  transform: scaleX(0.35);
-  transition: transform 0.35s var(--ease-film);
+  transform: scaleX(0.45);
+  transition: transform 0.3s var(--ease-editorial);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -80,22 +73,14 @@
   }
 }
 
-.btnPrayer:active::after {
-  transform: scaleX(1);
-}
-
-.btnPrayer:active {
-  transform: scale(0.97);
-}
-
 .peakArrow {
   flex-shrink: 0;
-  transition: transform 0.25s var(--ease-film);
+  transition: transform 0.22s var(--ease-editorial);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btnBase:hover .peakArrow {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 }
 

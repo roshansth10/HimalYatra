@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
     seoTitle: "Best Time to Trek in Nepal 2026: Season & Weather Guide | Himal Yatra",
     seoDescription:
       "When is the best time to trek in Nepal? Complete season-by-season guide covering autumn (Sep–Nov), spring (Mar–May), winter conditions, and monsoon rain shadow treks.",
-    imageKey: "heroMountain",
+    imageKey: "best-time-to-trek-in-nepal:hero",
     content: `
 ### The Two Golden Trekking Windows
 
@@ -87,7 +87,7 @@ While the southern slopes receive heavy monsoon rainfall, regions situated north
     seoTitle: "Preventing Altitude Sickness (AMS) in Nepal: Medical Guide | Himal Yatra",
     seoDescription:
       "Expert guide to preventing and managing Acute Mountain Sickness (AMS), HAPE, and HACE during high-altitude trekking in Nepal. Pacing, Diamox, and pulse-ox protocols.",
-    imageKey: "trailDawn",
+    imageKey: "altitude-sickness-prevention-guide:hero",
     content: `
 ### Understanding the Physics of Thin Air
 
@@ -137,7 +137,7 @@ Every Himal Yatra lead guide carries medical-grade pulse oximeters and monitors 
     seoTitle: "Everest Base Camp Packing List (2026): What to Pack | Himal Yatra",
     seoDescription:
       "Comprehensive, expert-verified packing list for the Everest Base Camp Trek. 3-layer clothing system, recommended boots, sleeping bag ratings, and medical kit.",
-    imageKey: "everestBaseCamp",
+    imageKey: "everest-base-camp-packing-list:hero",
     content: `
 ### The Philosophy of Himalayan Layering
 

@@ -1,87 +1,87 @@
 .footer {
-  background-color: var(--bg-void);
-  color: var(--text-snow);
   position: relative;
   overflow: hidden;
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
 
-@media (min-width: 1024px) {
-  .footer {
-    padding-bottom: var(--space-xl);
-  }
+/* Warm Ivory Band: Full Approved Transparent PNG Logo sits naturally with zero artificial box */
+.brandBand {
+  background-color: var(--ivory);
+  color: var(--on-light-heading);
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  border-bottom: 1px solid var(--on-light-border);
 }
 
-.wordmarkStage {
-  position: relative;
-  width: 100%;
-  padding-top: clamp(3rem, 8vw, 7rem);
-  padding-bottom: var(--space-md);
-  overflow: hidden;
+.brandBandInner {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.peakSilhouette {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.giantOutlineWordmark {
-  position: relative;
-  z-index: 2;
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(3.2rem, 15vw, 13rem);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
-}
-
-.baseCampRow {
-  display: flex;
-  justify-content: flex-start;
-  padding-block: var(--space-md);
-  border-bottom: 1px solid var(--border-hairline);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
 }
 
 @media (min-width: 768px) {
-  .baseCampRow {
-    justify-content: flex-end;
+  .brandBandInner {
+    flex-direction: row;
   }
 }
 
-.baseCampBtn {
-  min-height: 48px;
+.footerLogoLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 1.25rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 3px 8px 3px 8px;
-  color: var(--text-snow);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  height: clamp(72px, 9vw, 100px);
+  transition: opacity 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footerLogoLink:hover {
+    opacity: 0.88;
+  }
+}
+
+.footerLogoImg {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.baseCampBtn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--on-light-border-strong);
+  border-radius: 6px;
+  color: var(--on-light-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .baseCampBtn:hover {
-    border-color: var(--accent-saffron);
-    color: var(--accent-saffron);
+    border-color: var(--on-light-heading);
+    background-color: rgba(16, 32, 51, 0.06);
   }
 }
 
 .climberSvg {
-  color: var(--accent-saffron);
+  color: var(--gold-on-light);
+}
+
+/* Deep Navy Footer Navigation & Legal Body */
+.darkBody {
+  background-color: var(--navy-deep);
+  color: var(--on-dark-heading);
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .darkBody {
+    padding-bottom: var(--space-xl);
+  }
 }
 
 .footerGrid {
@@ -108,75 +108,87 @@
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.35rem;
-  color: var(--accent-saffron);
+  color: var(--gold);
 }
 
 .address {
-  color: var(--text-mist);
+  color: var(--on-dark-body);
   font-size: 0.9375rem;
 }
 
 .contactLinks {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.25rem;
   margin-top: 0.25rem;
 }
 
 .contactLinks a {
-  min-height: 48px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  color: var(--text-snow);
+  color: var(--on-dark-heading);
   font-size: 0.9375rem;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: var(--border-strong);
+  text-decoration-color: var(--on-dark-border-strong);
+  transition: color 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contactLinks a:hover {
+    color: var(--gold);
+  }
 }
 
 .navCol {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.15rem;
 }
 
 .colLabel {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-ash);
+  color: var(--gold);
   margin-bottom: 0.5rem;
 }
 
 .navCol a {
-  min-height: 48px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  color: var(--text-mist);
+  color: var(--on-dark-body);
   font-size: 0.9375rem;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .navCol a:hover {
-    color: var(--accent-saffron);
+    color: var(--gold);
     transform: translateX(4px);
   }
 }
 
 .smallPrint {
   padding-top: var(--space-md);
-  border-top: 1px solid var(--border-hairline);
+  border-top: 1px solid var(--on-dark-border);
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-ash);
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  color: var(--on-dark-muted);
+  line-height: 1.6;
 }
 
 .credits {
-  opacity: 0.75;
+  color: var(--on-dark-body);
+}
+
+.creditsLink {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

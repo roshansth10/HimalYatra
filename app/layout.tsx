@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
 import SmoothScrollProvider from "@/components/animations/SmoothScrollProvider";
@@ -13,18 +13,28 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  weight: ["300", "400", "500", "700"],
+  preload: true,
+  style: ["normal", "italic"],
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-jakarta",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  preload: true,
+  style: ["normal", "italic"],
+});
+
+const notoDevanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-noto-devanagari",
+  display: "swap",
+  preload: true,
+  adjustFontFallback: false,
 });
 
 export const viewport: Viewport = {
-  themeColor: "#05080F",
+  themeColor: "#091321",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -37,6 +47,10 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  icons: {
+    icon: "/brand/himal-yatra-logo-compact.png",
+    apple: "/brand/himal-yatra-logo-compact.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -79,13 +93,21 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${fraunces.variable} ${plusJakarta.variable}`}>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${plusJakarta.variable} ${notoDevanagari.variable}`}
+    >
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <JsonLd data={organizationSchema} />
-        <CustomCursor />
         <SmoothScrollProvider>
+          <CustomCursor />
           <Navbar />
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
           <StickyMobileBar />
           <Footer />
         </SmoothScrollProvider>

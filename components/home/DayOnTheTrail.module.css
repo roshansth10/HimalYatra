@@ -1,7 +1,7 @@
 .daySection {
   padding-block: var(--space-2xl);
-  transition: background-color 0.9s var(--ease-film);
-  color: var(--text-snow);
+  transition: background-color 0.85s var(--ease-editorial);
+  color: var(--on-dark-heading);
 }
 
 .headerBlock {
@@ -9,20 +9,21 @@
 }
 
 .timeRange {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--accent-saffron);
+  color: var(--gold);
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2rem, 8vw, 5.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--on-dark-heading);
 }
 
 .storyLayout {
@@ -47,44 +48,43 @@
   .desktopStickyCol {
     display: block;
     position: sticky;
-    top: 6rem;
+    top: calc(var(--nav-height) + 1.75rem);
   }
 }
 
 .stickyFrame {
   position: relative;
   width: 100%;
-  height: 70svh;
-  max-height: 580px;
+  height: 62svh;
+  max-height: 520px;
   overflow: hidden;
-  border: 1px solid var(--border-hairline);
-  background-color: var(--bg-void);
+  border-radius: 8px;
+  border: 1px solid var(--on-dark-border);
+  background-color: var(--navy-deep);
 }
 
 .stickyImg {
   object-fit: cover;
 }
 
-
 .frameOverlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 55%, rgba(5, 8, 15, 0.85) 100%);
+  background: linear-gradient(180deg, transparent 58%, rgba(9, 19, 33, 0.84) 100%);
 }
-
 
 .frameStamp {
   position: absolute;
   left: 1.25rem;
   right: 1.25rem;
-  bottom: 1.25rem;
+  bottom: 1.15rem;
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--accent-saffron);
+  letter-spacing: 0.06em;
+  color: var(--gold);
 }
 
 .momentsCol {
@@ -95,31 +95,32 @@
 
 @media (min-width: 1024px) {
   .momentsCol {
-    gap: 5.5rem;
-    padding-bottom: 6rem;
+    gap: 3.5rem;
+    padding-bottom: 3rem;
   }
 }
 
 .momentCard {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
   padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--border-hairline);
-  transition: opacity 0.4s ease;
+  border-bottom: 1px solid var(--on-dark-border);
+  transition: opacity 0.35s ease, border-color 0.35s ease;
 }
 
 @media (min-width: 1024px) {
   .momentCard {
-    opacity: 0.42;
+    opacity: 0.58;
     border-bottom: none;
+    padding-bottom: 0.5rem;
     padding-left: 1.5rem;
-    border-left: 2px solid var(--border-hairline);
+    border-left: 2px solid var(--on-dark-border);
   }
 
   .momentActive {
     opacity: 1;
-    border-left-color: var(--accent-saffron);
+    border-left-color: var(--gold);
   }
 }
 
@@ -129,9 +130,9 @@
   height: 220px;
   margin-bottom: 0.5rem;
   overflow: hidden;
-  background-color: var(--bg-void);
+  border-radius: 8px;
+  background-color: var(--navy-deep);
 }
-
 
 @media (min-width: 1024px) {
   .mobilePhoto {
@@ -143,28 +144,30 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .momentTime {
-  color: var(--accent-saffron);
+  color: var(--gold);
   font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 .momentAlt {
-  color: var(--text-ash);
+  color: var(--on-dark-muted);
+  font-weight: 500;
 }
 
 .momentTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-size: clamp(1.4rem, 2.6vw, 1.95rem);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.18;
+  color: var(--on-dark-heading);
 }
 
 .momentBody {
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-size: 1rem;
   line-height: 1.65;
-  color: var(--text-mist);
+  color: var(--on-dark-body);
 }

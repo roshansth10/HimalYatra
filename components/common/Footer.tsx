@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { useSmoothScroll } from "@/components/animations/SmoothScrollProvider";
+import BrandLogo from "@/components/common/BrandLogo";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import styles from "./Footer.module.css";
@@ -26,10 +27,10 @@ export default function Footer() {
         climberRef.current,
         { y: 0 },
         {
-          y: 10,
-          duration: 0.22,
+          y: -6,
+          duration: 0.2,
           yoyo: true,
-          repeat: 2,
+          repeat: 1,
           ease: "power1.inOut",
           onComplete: () => scrollTo(0),
         }
@@ -41,99 +42,102 @@ export default function Footer() {
 
   return (
     <footer ref={footerRef} className={styles.footer}>
-      {/* Dhaka-fabric woven border */}
       <div className="dhaka-divider" aria-hidden="true" />
 
-      {/* Mountain Peak Silhouette behind Giant Outlined Wordmark */}
-      <div className={styles.wordmarkStage}>
-        <svg
-          viewBox="0 0 1440 260"
-          fill="none"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className={styles.peakSilhouette}
-        >
-          <path
-            d="M0 260 L0 190 L180 120 L340 165 L520 55 L690 140 L880 28 L1080 135 L1240 85 L1440 175 L1440 260 Z"
-            fill="#080E1A"
-          />
-        </svg>
+      {/* Warm Ivory Brand Crest Band — Full Approved Transparent PNG Logo (zero artificial box) */}
+      <div className={styles.brandBand}>
+        <div className="wrap">
+          <div className={styles.brandBandInner}>
+            <Link
+              href="/"
+              className={styles.footerLogoLink}
+              aria-label={`${siteConfig.name} — Home`}
+              data-cursor="Home"
+            >
+              <BrandLogo variant="full" className={styles.footerLogoImg} />
+            </Link>
 
-        <h2 className={`${styles.giantOutlineWordmark} text-outline`} aria-hidden="true">
-          HIMAL YATRA
-        </h2>
+            <button
+              type="button"
+              onClick={handleBackToBaseCamp}
+              className={styles.baseCampBtn}
+              aria-label="Back to top"
+              data-cursor="Top"
+            >
+              <svg
+                ref={climberRef}
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className={styles.climberSvg}
+              >
+                <path
+                  d="M12 19V5M5 12L12 5L19 12"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Back to base camp</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div className="wrap">
-        {/* Back to Base Camp button (climbs down before returning to top) */}
-        <div className={styles.baseCampRow}>
-          <button
-            type="button"
-            onClick={handleBackToBaseCamp}
-            className={styles.baseCampBtn}
-            aria-label="Back to base camp"
-            data-cursor="Base Camp"
-          >
-            <svg
-              ref={climberRef}
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className={styles.climberSvg}
-            >
-              <circle cx="12" cy="5" r="2.2" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M12 7.5V15L8.5 21M12 15L15.5 21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              <path d="M7 12L12 10L17 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-            <span>Back to base camp ↓</span>
-          </button>
-        </div>
-
-        {/* Clean Mobile-First Footer Columns */}
-        <div className={styles.footerGrid}>
-          <div className={styles.contactCol}>
-            <p className={styles.tagline}>"{siteConfig.tagline}"</p>
-            <p className={styles.address}>{siteConfig.contact.address}</p>
-            <div className={styles.contactLinks}>
-              <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
-              <a href={siteConfig.contact.whatsappLink} target="_blank" rel="noopener noreferrer">
-                WhatsApp: {siteConfig.contact.whatsapp}
-              </a>
+      {/* Deep Navy Editorial Footer Body */}
+      <div className={styles.darkBody}>
+        <div className="wrap">
+          <div className={styles.footerGrid}>
+            <div className={styles.contactCol}>
+              <p className={styles.tagline}>“{siteConfig.tagline}”</p>
+              <p className={styles.address}>{siteConfig.contact.address}</p>
+              <div className={styles.contactLinks}>
+                <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+                <a href={siteConfig.contact.whatsappLink} target="_blank" rel="noopener noreferrer">
+                  WhatsApp: {siteConfig.contact.whatsapp}
+                </a>
+              </div>
             </div>
+
+            <nav className={styles.navCol} aria-label="Footer trails">
+              <span className={styles.colLabel}>Trails</span>
+              <Link href="/destinations/everest-base-camp-trek">Everest Base Camp</Link>
+              <Link href="/destinations/annapurna-circuit-trek">Annapurna Circuit</Link>
+              <Link href="/destinations/manaslu-circuit-trek">Manaslu Circuit</Link>
+              <Link href="/destinations/upper-mustang-trek">Upper Mustang</Link>
+              <Link href="/destinations">All 28 Routes</Link>
+            </nav>
+
+            <nav className={styles.navCol} aria-label="Footer studio">
+              <span className={styles.colLabel}>Himal Yatra</span>
+              <Link href="/about">Guides &amp; Porters</Link>
+              <Link href="/blog">Trail Notes</Link>
+              <Link href="/manage-booking">Manage Booking</Link>
+              <Link href="/book">Plan Your Walk</Link>
+              <Link href="/contact">Kathmandu Desk</Link>
+              <Link href="/credits">Photo Credits</Link>
+            </nav>
           </div>
 
-          <nav className={styles.navCol} aria-label="Footer trails">
-            <span className={styles.colLabel}>Trails</span>
-            <Link href="/destinations/everest-base-camp-trek">Everest Base Camp</Link>
-            <Link href="/destinations/annapurna-circuit-trek">Annapurna Circuit</Link>
-            <Link href="/destinations/manaslu-circuit-trek">Manaslu Circuit</Link>
-            <Link href="/destinations/upper-mustang-trek">Upper Mustang</Link>
-            <Link href="/destinations">All 28 Routes</Link>
-          </nav>
-
-          <nav className={styles.navCol} aria-label="Footer studio">
-            <span className={styles.colLabel}>Studio</span>
-            <Link href="/about">Guides & Porters</Link>
-            <Link href="/blog">Trail Notes</Link>
-            <Link href="/manage-booking">Manage Booking</Link>
-            <Link href="/book">Reserve Expedition</Link>
-            <Link href="/contact">Kathmandu Desk</Link>
-          </nav>
-        </div>
-
-        {/* Small Print: Licence, Payments & Photo Credits */}
-        <div className={styles.smallPrint}>
-          <p>
-            {siteConfig.legalName} · Licence {siteConfig.credentials.tourismBoardLicense} · TAAN {siteConfig.credentials.taanMemberNo} · NMA {siteConfig.credentials.nmaReg}
-          </p>
-          <p>
-            Accepted settlements: Visa / Mastercard, SWIFT Bank Wire, eSewa & Khalti.
-          </p>
-          <p className={styles.credits}>
-            Photography via Wikimedia Commons contributors (Matheus Hobold Sovernigo, Vyacheslav Argenberg, Anil Bhatta, Safalphotos, Yash Bhattarai, Nabin K. Sapkota, Charles J. Sharp, stevehicks, Sunuwargr).
-          </p>
+          <div className={styles.smallPrint}>
+            <p>
+              {siteConfig.legalName} · Licence {siteConfig.credentials.tourismBoardLicense} · TAAN{" "}
+              {siteConfig.credentials.taanMemberNo} · NMA {siteConfig.credentials.nmaReg}
+            </p>
+            <p>
+              Accepted settlements: Visa / Mastercard, SWIFT Bank Wire, eSewa &amp; Khalti.
+            </p>
+            <p className={styles.credits}>
+              All trail and heritage photography is verified Creative Commons / Public Domain from
+              Wikimedia Commons.{" "}
+              <Link href="/credits" className={styles.creditsLink}>
+                View full photo credits &amp; licenses →
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

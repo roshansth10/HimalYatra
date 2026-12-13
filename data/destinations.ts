@@ -340,8 +340,8 @@ export const destinations: Destination[] = [
     seoTitle: "Everest Base Camp Trek 2026: Cost, Itinerary & Expert Guides | Himal Yatra",
     seoDescription:
       "Embark on the 14-day Everest Base Camp Trek with certified Sherpa guides. Comprehensive itinerary, transparent costs, ethical porter welfare, and pulse-ox safety protocols.",
-    heroImageKey: "everestBaseCamp",
-    galleryImageKeys: ["heroMountain", "heroLayersPeak", "trailDawn", "trailSummit"],
+    heroImageKey: "everest-base-camp-trek:hero",
+    galleryImageKeys: ["everest-base-camp-trek:gallery-1", "everest-base-camp-trek:gallery-2", "everest-base-camp-trek:gallery-3"],
     featured: true,
   },
 
@@ -527,8 +527,8 @@ export const destinations: Destination[] = [
     seoTitle: "Annapurna Circuit Trek: Complete Guide, Map & Cost | Himal Yatra",
     seoDescription:
       "Trek the legendary Annapurna Circuit across Thorong La Pass (5,416 m). Highly experienced guides, high-altitude safety protocol, and small-group journeys.",
-    heroImageKey: "annapurnaCircuit",
-    galleryImageKeys: ["annapurnaBaseCamp", "poonHill", "tilichoLake", "trailTeahouse"],
+    heroImageKey: "annapurna-circuit-trek:hero",
+    galleryImageKeys: ["annapurna-circuit-trek:gallery-1", "annapurna-circuit-trek:gallery-2", "annapurna-circuit-trek:gallery-3"],
     featured: true,
   },
 
@@ -690,8 +690,8 @@ export const destinations: Destination[] = [
     seoTitle: "Annapurna Base Camp Trek (ABC): Itinerary, Cost & Guide | Himal Yatra",
     seoDescription:
       "Trek into the Annapurna Sanctuary with our certified guides. 10-day itinerary, natural hot springs, and breathtaking 360° mountain vistas.",
-    heroImageKey: "annapurnaBaseCamp",
-    galleryImageKeys: ["annapurnaCircuit", "mardiHimal", "heroMountain"],
+    heroImageKey: "annapurna-base-camp-trek:hero",
+    galleryImageKeys: ["annapurna-base-camp-trek:gallery-1", "annapurna-base-camp-trek:gallery-2", "annapurna-base-camp-trek:gallery-3"],
     featured: true,
   },
 
@@ -830,8 +830,8 @@ export const destinations: Destination[] = [
     seoTitle: "Langtang Valley Trek 2026: Itinerary, Map & Price | Himal Yatra",
     seoDescription:
       "Experience the pristine Valley of Glaciers on the 8-day Langtang Trek. Artisan yak cheese, Tamang culture, and Kyanjin Gompa panoramas.",
-    heroImageKey: "langtangValley",
-    galleryImageKeys: ["heroMistyRidge", "trailDawn", "heroLayersPeak"],
+    heroImageKey: "langtang-valley-trek:hero",
+    galleryImageKeys: ["langtang-valley-trek:gallery-1", "langtang-valley-trek:gallery-2", "langtang-valley-trek:gallery-3"],
     featured: true,
   },
 
@@ -991,8 +991,8 @@ export const destinations: Destination[] = [
     seoTitle: "Manaslu Circuit Trek: Permits, Cost & Itinerary | Himal Yatra",
     seoDescription:
       "Trek the restricted Manaslu Circuit over Larkya La Pass (5,106 m). Authentic Tibetan border culture, pristine wilderness, and certified guides.",
-    heroImageKey: "manasluCircuit",
-    galleryImageKeys: ["heroLayersPeak", "trailDawn", "trailSummit"],
+    heroImageKey: "manaslu-circuit-trek:hero",
+    galleryImageKeys: ["manaslu-circuit-trek:gallery-1", "manaslu-circuit-trek:gallery-2", "manaslu-circuit-trek:gallery-3"],
     featured: true,
   },
 
@@ -1152,8 +1152,8 @@ export const destinations: Destination[] = [
     seoTitle: "Gokyo Lakes & Gokyo Ri Trek: Cost, Map & Itinerary | Himal Yatra",
     seoDescription:
       "Explore the turquoise glacial Gokyo Lakes and climb Gokyo Ri (5,357 m) for breathtaking views of Everest, Lhotse, Makalu, and Cho Oyu.",
-    heroImageKey: "gokyoLakes",
-    galleryImageKeys: ["everestBaseCamp", "heroLayersPeak", "trailNight"],
+    heroImageKey: "gokyo-lakes-trek:hero",
+    galleryImageKeys: ["gokyo-lakes-trek:gallery-1", "gokyo-lakes-trek:gallery-2", "gokyo-lakes-trek:gallery-3"],
     featured: true,
   },
 
@@ -1312,8 +1312,8 @@ export const destinations: Destination[] = [
     seoTitle: "Upper Mustang Trek: Walled Kingdom of Lo Manthang | Himal Yatra",
     seoDescription:
       "Journey into the forbidden ancient kingdom of Upper Mustang. Explore Lo Manthang, cliff sky caves, and vibrant Tibetan monasteries.",
-    heroImageKey: "upperMustang",
-    galleryImageKeys: ["heroLayersPeak", "trailTeahouse", "heroMountain"],
+    heroImageKey: "upper-mustang-trek:hero",
+    galleryImageKeys: ["upper-mustang-trek:gallery-1", "upper-mustang-trek:gallery-2", "upper-mustang-trek:gallery-3"],
     featured: true,
   },
 
@@ -1430,8 +1430,8 @@ export const destinations: Destination[] = [
     seoTitle: "Mardi Himal Trek 2026: 6-Day Ridge Itinerary & Cost | Himal Yatra",
     seoDescription:
       "Trek the pristine ridge of Mardi Himal right beneath Machapuchare. Short, scenic, and crowd-free 6-day adventure from Pokhara.",
-    heroImageKey: "mardiHimal",
-    galleryImageKeys: ["annapurnaBaseCamp", "heroMountain", "trailDawn"],
+    heroImageKey: "mardi-himal-trek:hero",
+    galleryImageKeys: ["mardi-himal-trek:gallery-1", "mardi-himal-trek:gallery-2", "mardi-himal-trek:gallery-3"],
     featured: true,
   },
 
@@ -1566,8 +1566,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is the landslide path to Tilicho dangerous?", answer: "It requires focus and good footing; our guides lead single-file with strict safety protocol." }],
     seoTitle: "Tilicho Lake Trek: High Altitude Glacial Expedition | Himal Yatra",
     seoDescription: "Trek to Tilicho Lake (4,919 m) in the Annapurna range. Expert guidance, small groups, and pristine high-altitude photography.",
-    heroImageKey: "tilichoLake",
-    galleryImageKeys: ["annapurnaCircuit", "gokyoLakes", "heroLayersPeak"],
+    heroImageKey: "tilicho-lake-trek:hero",
+    galleryImageKeys: ["tilicho-lake-trek:gallery-1", "tilicho-lake-trek:gallery-2", "tilicho-lake-trek:gallery-3"],
     featured: false,
   },
 
@@ -1651,8 +1651,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is this suitable for children?", answer: "Yes, children as young as 7 regularly complete and enjoy this trek with our guides." }],
     seoTitle: "Ghorepani Poon Hill Trek: 4-Day Sunrise Hike | Himal Yatra",
     seoDescription: "Enjoy the breathtaking Poon Hill sunrise overlooking Dhaulagiri and Annapurna. Easy, scenic, and beginner-friendly trek from Pokhara.",
-    heroImageKey: "poonHill",
-    galleryImageKeys: ["annapurnaBaseCamp", "heroMistyRidge", "trailDawn"],
+    heroImageKey: "ghorepani-poon-hill-trek:hero",
+    galleryImageKeys: ["ghorepani-poon-hill-trek:gallery-1", "ghorepani-poon-hill-trek:gallery-2", "ghorepani-poon-hill-trek:gallery-3"],
     featured: false,
   },
 
@@ -1746,8 +1746,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is Rara Lake difficult to reach?", answer: "Domestic flights to Talcha make it accessible, though remote and weather-dependent." }],
     seoTitle: "Rara Lake Trek: Remote Western Nepal Wilderness | Himal Yatra",
     seoDescription: "Discover Nepal's largest alpine lake in pristine solitude. 10-day wilderness itinerary with experienced local guides.",
-    heroImageKey: "raraLake",
-    galleryImageKeys: ["heroMountain", "trailNight", "heroMistyRidge"],
+    heroImageKey: "rara-lake-trek:hero",
+    galleryImageKeys: ["rara-lake-trek:gallery-1", "rara-lake-trek:gallery-2", "rara-lake-trek:gallery-3"],
     featured: false,
   },
 
@@ -1862,8 +1862,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is Upper Dolpo a tea house trek?", answer: "No, Upper Dolpo is a full-service wilderness camping expedition with our dedicated kitchen and guide team." }],
     seoTitle: "Upper Dolpo Trek: Sacred Shey Gompa & Phoksundo | Himal Yatra",
     seoDescription: "Embark on the legendary Upper Dolpo wilderness expedition. Visit Shey Phoksundo Lake, cross 5,350m passes, and discover ancient Bon culture.",
-    heroImageKey: "upperDolpo",
-    galleryImageKeys: ["heroMountain", "heroLayersPeak", "trailNight"],
+    heroImageKey: "upper-dolpo-trek:hero",
+    galleryImageKeys: ["upper-dolpo-trek:gallery-1", "upper-dolpo-trek:gallery-2", "upper-dolpo-trek:gallery-3"],
     featured: false,
   },
 
@@ -1916,8 +1916,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is this suitable for a single day in Kathmandu?", answer: "Yes, it is the ideal 1-day nature escape right outside the capital." }],
     seoTitle: "Shivapuri National Park Day Hike | Himal Yatra",
     seoDescription: "Hike through lush oak forests to Nagi Gompa nunnery and Shivapuri Peak (2,732 m). Spectacular panoramic views of the Langtang Himal.",
-    heroImageKey: "heroMistyRidge",
-    galleryImageKeys: ["boudhanath", "trailDawn"],
+    heroImageKey: "shivapuri-national-park-hike:hero",
+    galleryImageKeys: ["shivapuri-national-park-hike:gallery-1", "shivapuri-national-park-hike:gallery-2"],
     featured: false,
   },
 
@@ -1969,8 +1969,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Can I see Everest from Nagarkot?", answer: "On crisp, clear mornings (especially Oct–Dec and Mar–Apr), Everest is visible as a distant white peak on the eastern horizon." }],
     seoTitle: "Nagarkot to Changunarayan Day Hike | Himal Yatra",
     seoDescription: "Witness sunrise over the Himalayas from Nagarkot and hike down to 5th-century UNESCO Changunarayan Temple through scenic farm hamlets.",
-    heroImageKey: "poonHill",
-    galleryImageKeys: ["bhaktapur", "heroLayersPeak"],
+    heroImageKey: "nagarkot-changunarayan-hike:hero",
+    galleryImageKeys: ["nagarkot-changunarayan-hike:gallery-1", "nagarkot-changunarayan-hike:gallery-2"],
     featured: false,
   },
 
@@ -2020,8 +2020,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "How long is the hike?", answer: "Approximately 3.5 to 4.5 hours round-trip from Hattiban." }],
     seoTitle: "Champadevi Ridge Day Hike Kathmandu | Himal Yatra",
     seoDescription: "Hike the scenic southern rim of Kathmandu Valley to sacred Champadevi Peak (2,285 m) with sweeping views of the snow-capped Himalayas.",
-    heroImageKey: "heroMistyRidge",
-    galleryImageKeys: ["boudhanath", "trailDawn"],
+    heroImageKey: "champadevi-ridge-hike:hero",
+    galleryImageKeys: ["champadevi-ridge-hike:gallery-1", "champadevi-ridge-hike:gallery-2"],
     featured: false,
   },
 
@@ -2071,8 +2071,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is there snow on Phulchowki in winter?", answer: "During January and February, Phulchowki occasionally receives light snowfalls, creating a magical winter landscape." }],
     seoTitle: "Phulchowki Hill Nature Hike Kathmandu | Himal Yatra",
     seoDescription: "Hike to Phulchowki (2,782 m), the highest peak rimming Kathmandu. Cloud forests, wild orchids, and panoramic vistas from Annapurna to Everest.",
-    heroImageKey: "heroMountain",
-    galleryImageKeys: ["trailDawn", "heroLayersPeak"],
+    heroImageKey: "phulchowki-hill-hike:hero",
+    galleryImageKeys: ["phulchowki-hill-hike:gallery-1", "phulchowki-hill-hike:gallery-2"],
     featured: false,
   },
 
@@ -2123,8 +2123,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Can we do paragliding from Sarangkot?", answer: "Yes! We can easily arrange a tandem paragliding flight from Sarangkot landing at Phewa Lake." }],
     seoTitle: "Sarangkot Sunrise Hike Pokhara | Himal Yatra",
     seoDescription: "Witness the unforgettable sunrise over the Annapurnas from Sarangkot ridge. Easy morning walk overlooking Phewa Lake and Fishtail peak.",
-    heroImageKey: "pokharaPhewa",
-    galleryImageKeys: ["annapurnaCircuit", "heroLayersPeak"],
+    heroImageKey: "sarangkot-sunrise-hike:hero",
+    galleryImageKeys: ["sarangkot-sunrise-hike:gallery-1", "sarangkot-sunrise-hike:gallery-2"],
     featured: false,
   },
 
@@ -2171,8 +2171,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Can we take photos of the Kumari?", answer: "Photography of the Living Goddess Kumari is strictly prohibited inside her palace out of religious respect, though photos of the courtyard carvings are permitted." }],
     seoTitle: "Kathmandu Durbar Square Tour: Living Goddess & Malla Palaces | Himal Yatra",
     seoDescription: "Discover Kathmandu Durbar Square with a certified historian. Visit the Kumari Ghar, ancient pagoda temples, and historic royal courtyards.",
-    heroImageKey: "kathmanduDurbar",
-    galleryImageKeys: ["boudhanath", "patan"],
+    heroImageKey: "kathmandu-durbar-square:hero",
+    galleryImageKeys: ["kathmandu-durbar-square:gallery-1", "kathmandu-durbar-square:gallery-2"],
     featured: false,
   },
 
@@ -2219,8 +2219,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "What is the best time of day to visit Boudhanath?", answer: "Late afternoon around 4:30 PM to dusk, when locals gather for the evening kora and the stupa is illuminated by hundreds of butter lamps." }],
     seoTitle: "Boudhanath Stupa Kathmandu: Tour & Monasteries | Himal Yatra",
     seoDescription: "Visit sacred Boudhanath Stupa in Kathmandu. Experience the evening kora, Tibetan monasteries, and ancient golden eye mandala.",
-    heroImageKey: "boudhanath",
-    galleryImageKeys: ["pashupatinath", "heroMountain"],
+    heroImageKey: "boudhanath-stupa:hero",
+    galleryImageKeys: ["boudhanath-stupa:gallery-1", "boudhanath-stupa:gallery-2"],
     featured: true,
   },
 
@@ -2267,8 +2267,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Are non-Hindus allowed inside the main temple?", answer: "Non-Hindus cannot enter the inner temple sanctuary, but can explore all surrounding temple complexes, riverside ghats, and aarti viewing platforms with full visibility." }],
     seoTitle: "Pashupatinath Temple & Evening Aarti Tour Kathmandu | Himal Yatra",
     seoDescription: "Experience sacred Pashupatinath Temple on the Bagmati River. Witness holy sadhus, ancient stone shrines, and the mesmerizing evening Aarti.",
-    heroImageKey: "pashupatinath",
-    galleryImageKeys: ["boudhanath", "kathmanduDurbar"],
+    heroImageKey: "pashupatinath-temple:hero",
+    galleryImageKeys: ["pashupatinath-temple:gallery-1", "pashupatinath-temple:gallery-2"],
     featured: false,
   },
 
@@ -2315,8 +2315,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Why is it called the Monkey Temple?", answer: "Because hundreds of holy rhesus macaque monkeys inhabit the sacred forested hillside, considered sacred manifestations of deity attendants." }],
     seoTitle: "Swayambhunath Monkey Temple Tour Kathmandu | Himal Yatra",
     seoDescription: "Visit the ancient hilltop stupa of Swayambhunath (Monkey Temple). Climb 365 stone steps for panoramic views of Kathmandu and sacred shrines.",
-    heroImageKey: "boudhanath",
-    galleryImageKeys: ["kathmanduDurbar", "heroLayersPeak"],
+    heroImageKey: "swayambhunath-stupa:hero",
+    galleryImageKeys: ["swayambhunath-stupa:gallery-1", "swayambhunath-stupa:gallery-2"],
     featured: false,
   },
 
@@ -2363,8 +2363,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is Patan different from Kathmandu Durbar Square?", answer: "Yes! Patan is renowned for more refined stone and bronze metalwork and houses the internationally acclaimed Patan Museum." }],
     seoTitle: "Patan Durbar Square & Golden Temple Tour | Himal Yatra",
     seoDescription: "Explore Lalitpur: Patan Durbar Square, the Golden Temple, and ancient metalworking bahals with our expert heritage guides.",
-    heroImageKey: "patan",
-    galleryImageKeys: ["kathmanduDurbar", "bhaktapur"],
+    heroImageKey: "patan-durbar-square:hero",
+    galleryImageKeys: ["patan-durbar-square:gallery-1", "patan-durbar-square:gallery-2"],
     featured: false,
   },
 
@@ -2411,8 +2411,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "How far is Bhaktapur from central Kathmandu?", answer: "Approximately 45 minutes by private vehicle from Thamel." }],
     seoTitle: "Bhaktapur Durbar Square & Pottery Square Tour | Himal Yatra",
     seoDescription: "Step into the medieval city of Bhaktapur. See the 5-story Nyatapola Temple, Pottery Square, and taste world-famous King Curd (Juju Dhau).",
-    heroImageKey: "bhaktapur",
-    galleryImageKeys: ["patan", "kathmanduDurbar"],
+    heroImageKey: "bhaktapur-durbar-square:hero",
+    galleryImageKeys: ["bhaktapur-durbar-square:gallery-1", "bhaktapur-durbar-square:gallery-2"],
     featured: true,
   },
 
@@ -2483,8 +2483,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is Pokhara warmer than Kathmandu?", answer: "Yes, Pokhara is roughly 600 meters lower in elevation and enjoys a milder, sub-tropical climate year-round." }],
     seoTitle: "Pokhara & Phewa Lake Tour: Attractions & Boats | Himal Yatra",
     seoDescription: "Discover Pokhara: Phewa Lake wooden boating, World Peace Pagoda, Sarangkot sunrise, and boutique lakeside relaxation.",
-    heroImageKey: "pokharaPhewa",
-    galleryImageKeys: ["annapurnaCircuit", "poonHill"],
+    heroImageKey: "pokhara-phewa-lake-retreat:hero",
+    galleryImageKeys: ["pokhara-phewa-lake-retreat:gallery-1", "pokhara-phewa-lake-retreat:gallery-2"],
     featured: false,
   },
 
@@ -2551,8 +2551,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Are elephant-back rides included?", answer: "No. Himal Yatra strictly adheres to ethical animal welfare standards and exclusively operates jeep safaris, canoe floats, and guided walking safaris." }],
     seoTitle: "Chitwan National Park Safari 2026: Tigers & Rhinos | Himal Yatra",
     seoDescription: "Experience an ethical wildlife safari in Chitwan National Park. Spot one-horned rhinos, Bengal tigers, and crocodiles with our expert naturalists.",
-    heroImageKey: "chitwanSafari",
-    galleryImageKeys: ["heroMountain", "trailDawn"],
+    heroImageKey: "chitwan-national-park-safari:hero",
+    galleryImageKeys: ["chitwan-national-park-safari:gallery-1", "chitwan-national-park-safari:gallery-2"],
     featured: true,
   },
 
@@ -2609,8 +2609,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "How do we get to Lumbini?", answer: "Daily 35-minute domestic flights operate from Kathmandu directly to Gautam Buddha International Airport in Bhairahawa, just 20 minutes from the sacred garden." }],
     seoTitle: "Lumbini Tour: Sacred Birthplace of Buddha | Himal Yatra",
     seoDescription: "Visit the UNESCO sacred garden of Lumbini, Nepal. Tour the Maya Devi Temple, Ashokan Pillar, and international monasteries.",
-    heroImageKey: "lumbiniBirthplace",
-    galleryImageKeys: ["boudhanath", "heroLayersPeak"],
+    heroImageKey: "lumbini-sacred-birthplace:hero",
+    galleryImageKeys: ["lumbini-sacred-birthplace:gallery-1", "lumbini-sacred-birthplace:gallery-2"],
     featured: false,
   },
 
@@ -2667,8 +2667,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is Bandipur a good stop between Kathmandu and Pokhara?", answer: "It is the ideal overnight stop, breaking up the 6-hour highway drive with pristine culture and peaceful mountain air." }],
     seoTitle: "Bandipur Heritage Village Tour Nepal | Himal Yatra",
     seoDescription: "Discover Bandipur, Nepal's preserved hilltop Newari citadel. Restored 18th-century merchant mansions and stunning mountain panoramas.",
-    heroImageKey: "bhaktapur",
-    galleryImageKeys: ["pokharaPhewa", "heroLayersPeak"],
+    heroImageKey: "bandipur-heritage-hill-town:hero",
+    galleryImageKeys: ["bandipur-heritage-hill-town:gallery-1", "bandipur-heritage-hill-town:gallery-2"],
     featured: false,
   },
 
@@ -2725,8 +2725,8 @@ export const destinations: Destination[] = [
     faqs: [{ question: "Is Janakpur hot?", answer: "Summer (April–June) is quite warm, so we recommend visiting during the pleasant winter months (October through March)." }],
     seoTitle: "Janakpur Tour: Janaki Mandir & Mithila Art | Himal Yatra",
     seoDescription: "Explore Janakpurdham: the grand Janaki Mandir marble palace, sacred ponds, and authentic women-led Mithila folk art.",
-    heroImageKey: "kathmanduDurbar",
-    galleryImageKeys: ["lumbiniBirthplace", "pashupatinath"],
+    heroImageKey: "janakpur-dham-mithila-culture:hero",
+    galleryImageKeys: ["janakpur-dham-mithila-culture:gallery-1", "janakpur-dham-mithila-culture:gallery-2"],
     featured: false,
   },
 ];

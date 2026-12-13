@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/logo.png`,
+        url: `${siteConfig.url}/brand/himal-yatra-logo.png`,
       },
     },
   };

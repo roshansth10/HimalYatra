@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,16 +10,20 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+type FrameSubscriber = (time: number, velocity: number) => void;
+
 interface SmoothScrollContextType {
   lenis: Lenis | null;
   scrollTo: (target: string | number | HTMLElement, options?: Record<string, unknown>) => void;
   isReducedMotion: boolean;
+  subscribeFrame: (cb: FrameSubscriber) => () => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextType>({
   lenis: null,
   scrollTo: () => {},
   isReducedMotion: false,
+  subscribeFrame: () => () => {},
 });
 
 export const useSmoothScroll = () => useContext(SmoothScrollContext);
@@ -32,11 +36,21 @@ export default function SmoothScrollProvider({
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
+  const subscribersRef = useRef<Set<FrameSubscriber>>(new Set());
+  const velocityRef = useRef<number>(0);
   const pathname = usePathname();
+
+  const subscribeFrame = useCallback((cb: FrameSubscriber) => {
+    subscribersRef.current.add(cb);
+    return () => {
+      subscribersRef.current.delete(cb);
+    };
+  }, []);
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const isMobileViewport = window.innerWidth < 1024;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const isDesktopViewport = window.innerWidth >= 1024;
     setIsReducedMotion(motionQuery.matches);
 
     const handleMotionChange = (e: MediaQueryListEvent) => {
@@ -44,42 +58,54 @@ export default function SmoothScrollProvider({
     };
     motionQuery.addEventListener("change", handleMotionChange);
 
-    // Leave native scrolling on touch/mobile devices or reduced-motion;
-    // enable Lenis only on desktop >= 1024px.
-    if (motionQuery.matches || isMobileViewport) {
-      return () => {
-        motionQuery.removeEventListener("change", handleMotionChange);
-      };
+    // Disable Lenis on touch devices, narrow viewports, or reduced motion
+    const enableLenis = !motionQuery.matches && finePointer && isDesktopViewport;
+    let lenis: Lenis | null = null;
+
+    if (enableLenis) {
+      lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+      });
+
+      lenisRef.current = lenis;
+      setLenisInstance(lenis);
+
+      lenis.on("scroll", (e: { velocity?: number }) => {
+        velocityRef.current = e?.velocity ?? 0;
+        ScrollTrigger.update();
+      });
     }
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-    });
-
-    lenisRef.current = lenis;
-    setLenisInstance(lenis);
-
-    lenis.on("scroll", ScrollTrigger.update);
-
+    // Single unified RAF loop (gsap.ticker) for Lenis, CustomCursor, and scroll-velocity effects
     const tickerCallback = (time: number) => {
-      lenis.raf(time * 1000);
+      if (lenis) {
+        lenis.raf(time * 1000);
+      }
+      if (subscribersRef.current.size > 0) {
+        const vel = velocityRef.current;
+        subscribersRef.current.forEach((cb) => cb(time, vel));
+      }
     };
 
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
+    if (enableLenis || (!motionQuery.matches && finePointer)) {
+      gsap.ticker.add(tickerCallback);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     return () => {
       motionQuery.removeEventListener("change", handleMotionChange);
-      lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(tickerCallback);
-      lenis.destroy();
+      if (lenis) {
+        lenis.destroy();
+      }
       lenisRef.current = null;
       setLenisInstance(null);
+      velocityRef.current = 0;
     };
   }, []);
 
@@ -126,6 +152,7 @@ export default function SmoothScrollProvider({
         lenis: lenisInstance,
         scrollTo,
         isReducedMotion,
+        subscribeFrame,
       }}
     >
       {children}

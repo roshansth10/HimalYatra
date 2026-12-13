@@ -1,15 +1,16 @@
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: min(100svh, 920px);
   width: 100%;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background-color: var(--bg-void);
-  padding-top: calc(5rem + env(safe-area-inset-top));
-  padding-bottom: clamp(4.5rem, 10vh, 7rem);
+  background-color: var(--navy-deep);
+  padding-top: calc(var(--nav-height) + clamp(4.5rem, 11vh, 8rem));
+  padding-bottom: clamp(3.25rem, 7.5vh, 5.25rem);
 }
 
+/* Layer 1: Himalayan Mountain Photography */
 .mediaLayer {
   position: absolute;
   inset: 0;
@@ -20,83 +21,134 @@
 
 .heroImg {
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 42%;
 }
 
+/* Balanced gradient keeps peaks luminous while ensuring effortless text legibility */
 .vignette {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(5, 8, 15, 0.55) 0%,
-    rgba(5, 8, 15, 0.22) 38%,
-    rgba(5, 8, 15, 0.72) 76%,
-    var(--bg-void) 100%
+    rgba(9, 19, 33, 0.32) 0%,
+    rgba(9, 19, 33, 0.14) 36%,
+    rgba(9, 19, 33, 0.36) 54%,
+    rgba(9, 19, 33, 0.70) 74%,
+    rgba(9, 19, 33, 0.92) 100%
   );
 }
 
-.devanagariBg {
-  position: absolute;
-  top: 14%;
-  right: -1rem;
-  z-index: 2;
-  font-size: clamp(4.5rem, 20vw, 15rem);
+@media (max-width: 767px) {
+  .vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 19, 33, 0.36) 0%,
+      rgba(9, 19, 33, 0.20) 30%,
+      rgba(9, 19, 33, 0.60) 54%,
+      rgba(9, 19, 33, 0.86) 76%,
+      rgba(9, 19, 33, 0.94) 100%
+    );
+  }
 }
 
+/* Layer 2: Oversized Translucent Architectural Nepali Watermark (हिमाल यात्रा) */
+.nepaliWatermarkWrap {
+  position: absolute;
+  inset-inline: 0;
+  top: clamp(5.5rem, 13vh, 8.5rem);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem clamp(0.75rem, 3vw, 2.5rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.nepaliWatermark {
+  font-family: var(--font-devanagari);
+  font-weight: 400;
+  font-size: clamp(3.3rem, 13.8vw, 12rem);
+  line-height: 1.32;
+  letter-spacing: 0;
+  color: rgba(246, 241, 231, 0.25);
+  white-space: nowrap;
+  text-align: center;
+}
+
+@media (max-width: 639px) {
+  .nepaliWatermarkWrap {
+    top: 6rem;
+  }
+
+  .nepaliWatermark {
+    font-size: clamp(2.85rem, 14.5vw, 4.3rem);
+    color: rgba(246, 241, 231, 0.22);
+  }
+}
+
+/* Layer 3: Foreground Editorial Content */
 .contentWrap {
   position: relative;
   z-index: 5;
   width: 100%;
 }
 
-.stampRow {
+.heroInner {
+  max-width: 64rem;
+}
+
+.metaRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.25rem;
-  margin-bottom: var(--space-sm);
+  gap: 0.65rem 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .coordStamp {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--text-mist);
-  padding: 0.25rem 0.6rem;
-  border: 1px dashed var(--border-strong);
-  border-radius: 2px;
+  color: var(--on-dark-heading);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(247, 242, 232, 0.36);
+  border-radius: 4px;
+  background-color: rgba(9, 19, 33, 0.36);
 }
 
-.handNote {
+.locationNote {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.9375rem;
-  color: var(--accent-saffron);
+  font-size: 1rem;
+  color: var(--gold);
 }
 
 .heroTitle {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(3rem, 13.5vw, 10.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.035em;
-  color: var(--text-snow);
-  margin-bottom: var(--space-md);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 4.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--on-dark-heading);
+  max-width: 14ch;
+  margin-bottom: 1.5rem;
 }
 
 .titleLine {
   display: block;
 }
 
-.titleSaffron {
-  color: var(--accent-saffron);
+.titleGold {
+  color: var(--gold);
   font-style: italic;
 }
 
 .bottomRow {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: 1.5rem;
 }
 
 @media (min-width: 1024px) {
@@ -104,21 +156,23 @@
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
+    gap: 2.5rem;
   }
 }
 
 .heroSub {
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-  line-height: 1.55;
-  color: var(--text-mist);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--on-dark-body);
   max-width: 34rem;
 }
 
 .ctaGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
+  align-items: flex-start;
+  gap: 0.9rem;
+  flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
@@ -126,29 +180,54 @@
     flex-direction: row;
     align-items: center;
     gap: 1.5rem;
-    width: auto;
   }
 }
 
-.trekkerScroll {
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--on-dark-heading);
+  border-bottom: 1.5px solid var(--gold);
+  padding-bottom: 2px;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .secondaryLink:hover {
+    color: var(--gold);
+  }
+}
+
+.scrollCue {
   display: none;
 }
 
-@media (min-width: 768px) {
-  .trekkerScroll {
-    display: block;
+@media (min-width: 1280px) {
+  .scrollCue {
     position: absolute;
     right: var(--gutter);
-    bottom: 2rem;
+    bottom: 2.25rem;
     z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
   }
 }
 
-.trekkerDot {
-  animation: trekkerClimb 2.4s ease-in-out infinite;
+.scrollLine {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(247, 242, 232, 0.1) 0%, var(--gold) 100%);
 }
 
-@keyframes trekkerClimb {
-  0%, 100% { transform: translateY(4px); opacity: 0.5; }
-  50% { transform: translateY(-16px); opacity: 1; }
+.scrollLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
 }

@@ -1,33 +1,44 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
+import BrandLogo from "@/components/common/BrandLogo";
 import styles from "./Navbar.module.css";
 
 const MENU_ITEMS = [
-  { num: "०१", label: "Home", sub: "Base Camp", href: "/" },
-  { num: "०२", label: "Trails & Routes", sub: "28 Himalayan Journeys", href: "/destinations" },
+  { num: "०१", label: "Home", sub: "Base Camp & Overview", href: "/" },
+  { num: "०२", label: "Trails & Routes", sub: "28 Walks Across Nepal", href: "/destinations" },
   { num: "०३", label: "Our Guides", sub: "Sherpa & Porter Collective", href: "/about" },
-  { num: "०४", label: "Trail Notes", sub: "Seasons, AMS & Gear", href: "/blog" },
-  { num: "०५", label: "Reserve", sub: "Book an Expedition", href: "/book" },
-  { num: "०६", label: "Enquire", sub: "Kathmandu Desk & WhatsApp", href: "/contact" },
+  { num: "०४", label: "Trail Notes", sub: "Seasons, Altitude & Packing", href: "/blog" },
+  { num: "०५", label: "Reserve a Walk", sub: "Small-Group & Private Departures", href: "/book" },
+  { num: "०६", label: "Kathmandu Desk", sub: "Enquiries & WhatsApp Support", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    requestAnimationFrame(() => {
+      menuBtnRef.current?.focus();
+    });
+  }, []);
 
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
-    let lastScrolled = window.scrollY > 36;
+    let lastScrolled = window.scrollY > 24;
     header.classList.toggle(styles.topBarScrolled, lastScrolled);
 
     const onScroll = () => {
-      const next = window.scrollY > 36;
+      const next = window.scrollY > 24;
       if (next !== lastScrolled) {
         lastScrolled = next;
         header.classList.toggle(styles.topBarScrolled, next);
@@ -41,53 +52,112 @@ export default function Navbar() {
     setMenuOpen(false);
   }, [pathname]);
 
-  // Lock background scroll when menu overlay is open
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    if (!menuOpen) {
       document.body.style.overflow = "";
+      return;
     }
+
+    document.body.style.overflow = "hidden";
+    const overlay = overlayRef.current;
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (e.key === "Tab" && overlay) {
+        const focusables = overlay.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, closeMenu]);
 
   return (
     <>
-      {/* Minimal Top Bar — No Glass Pill, Mobile-First 48px+ Targets */}
       <header ref={headerRef} className={styles.topBar}>
         <div className={styles.topBarInner}>
           <Link
             href="/"
             className={styles.brandLink}
-            aria-label={`${siteConfig.name} Home`}
+            aria-label={`${siteConfig.name} — Home`}
+            aria-current={pathname === "/" ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
             data-cursor="Home"
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className={styles.brandPeak}
-            >
-              <path
-                d="M2 20L10.5 5L15 13L18 8.5L22 20H2Z"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className={styles.brandText}>{siteConfig.name}</span>
+            <BrandLogo variant="compact" priority className={styles.brandImg} />
           </Link>
 
+          <nav className={styles.desktopNav} aria-label="Primary navigation">
+            <Link
+              href="/destinations"
+              className={`${styles.navLink} ${pathname.startsWith("/destinations") ? styles.navLinkActive : ""}`}
+              aria-current={pathname.startsWith("/destinations") ? "page" : undefined}
+              data-cursor="Trails"
+            >
+              Trails
+            </Link>
+            <Link
+              href="/about"
+              className={`${styles.navLink} ${pathname === "/about" ? styles.navLinkActive : ""}`}
+              aria-current={pathname === "/about" ? "page" : undefined}
+              data-cursor="Guides"
+            >
+              Our Guides
+            </Link>
+            <Link
+              href="/blog"
+              className={`${styles.navLink} ${pathname.startsWith("/blog") ? styles.navLinkActive : ""}`}
+              aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+              data-cursor="Notes"
+            >
+              Trail Notes
+            </Link>
+            <Link
+              href="/contact"
+              className={`${styles.navLink} ${pathname === "/contact" ? styles.navLinkActive : ""}`}
+              aria-current={pathname === "/contact" ? "page" : undefined}
+              data-cursor="Desk"
+            >
+              Contact
+            </Link>
+            <Link
+              href="/book"
+              className={styles.bookBtn}
+              aria-current={pathname === "/book" ? "page" : undefined}
+              data-cursor="Book"
+            >
+              Plan Your Walk
+            </Link>
+          </nav>
+
           <button
+            ref={menuBtnRef}
             type="button"
             className={styles.menuBtn}
             onClick={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
+            aria-controls="site-menu-overlay"
             data-cursor="Menu"
           >
             <span className={styles.menuDot} aria-hidden="true" />
@@ -96,33 +166,58 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Full-Screen Brand Menu Overlay */}
+      {/* Editorial Full-Screen Navigation Overlay */}
       <div
+        id="site-menu-overlay"
+        ref={overlayRef}
         className={`${styles.menuOverlay} ${menuOpen ? styles.menuOverlayOpen : ""}`}
         aria-hidden={!menuOpen}
         role="dialog"
+        aria-modal="true"
         aria-label="Site navigation"
       >
-        {/* Faint Devanagari Backdrop */}
-        <div className={styles.overlayWatermark} aria-hidden="true">
-          हिमाल यात्रा
+        <div className={styles.overlayHeader}>
+          <div className={styles.overlayHeaderInner}>
+            <Link
+              href="/"
+              className={styles.brandLink}
+              onClick={() => setMenuOpen(false)}
+              tabIndex={menuOpen ? 0 : -1}
+              aria-label={`${siteConfig.name} — Home`}
+            >
+              <BrandLogo variant="compact" className={styles.brandImg} />
+            </Link>
+
+            <div className={styles.overlayHeaderActions}>
+              <Link
+                href="/manage-booking"
+                className={styles.lookupLink}
+                onClick={() => setMenuOpen(false)}
+                tabIndex={menuOpen ? 0 : -1}
+                aria-current={pathname === "/manage-booking" ? "page" : undefined}
+              >
+                My Booking →
+              </Link>
+
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className={styles.closeBtn}
+                onClick={closeMenu}
+                aria-label="Close navigation menu"
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                Close ✕
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className={styles.overlayContent}>
-          <div className={styles.overlayTopMeta}>
-            <span>NEPAL • 27°42′N 85°18′E</span>
-            <Link
-              href="/manage-booking"
-              className={styles.lookupLink}
-              onClick={() => setMenuOpen(false)}
-            >
-              My Booking →
-            </Link>
-          </div>
-
-          <nav className={styles.overlayNav} aria-label="Full screen menu">
+        <div className={styles.overlayBody}>
+          <nav className={styles.overlayNav} aria-label="Full screen navigation">
             {MENU_ITEMS.map((item) => {
-              const active = pathname === item.href;
+              const active =
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
@@ -130,38 +225,31 @@ export default function Navbar() {
                   className={`${styles.overlayLink} ${active ? styles.overlayLinkActive : ""}`}
                   onClick={() => setMenuOpen(false)}
                   tabIndex={menuOpen ? 0 : -1}
+                  aria-current={active ? "page" : undefined}
                 >
-                  <span className={styles.devanagariNum}>{item.num}</span>
-                  <span className={styles.linkBody}>
-                    <span className={styles.linkTitle}>{item.label}</span>
-                    <span className={styles.linkSub}>{item.sub}</span>
+                  <span className={styles.overlayNum} aria-hidden="true">
+                    {item.num}
+                  </span>
+                  <span className={styles.overlayText}>
+                    <span className={styles.overlayTitle}>{item.label}</span>
+                    <span className={styles.overlaySub}>{item.sub}</span>
                   </span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Thumb-Zone Close & WhatsApp Footer */}
           <div className={styles.overlayFooter}>
+            <span>{siteConfig.contact.address}</span>
             <a
               href={siteConfig.contact.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.whatsappBtn}
+              className={styles.whatsappLink}
               tabIndex={menuOpen ? 0 : -1}
             >
-              WhatsApp Desk
+              WhatsApp Kathmandu Desk ({siteConfig.contact.whatsapp}) →
             </a>
-
-            <button
-              type="button"
-              className={styles.closeBtn}
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close navigation menu"
-              tabIndex={menuOpen ? 0 : -1}
-            >
-              Close ✕
-            </button>
           </div>
         </div>
       </div>

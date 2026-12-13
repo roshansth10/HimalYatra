@@ -1,5 +1,6 @@
 .peopleSection {
-  background-color: var(--bg-void);
+  background-color: var(--ivory);
+  color: var(--on-light-heading);
   padding-block: var(--space-2xl);
   overflow: hidden;
 }
@@ -7,7 +8,7 @@
 .headerRow {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 0.85rem;
   margin-bottom: var(--space-xl);
 }
 
@@ -21,40 +22,33 @@
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2rem, 7vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  color: var(--text-snow);
-  max-width: 16ch;
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--on-light-heading);
+  max-width: 18ch;
 }
 
 .portraitsFlow {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 @media (min-width: 768px) {
   .portraitsFlow {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-lg);
-  }
-}
-
-@media (min-width: 1024px) {
-  .portraitsFlow {
-    grid-template-columns: 1.15fr 0.9fr 1fr;
-    gap: var(--space-lg);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
     align-items: start;
   }
 
   .offsetDown {
-    margin-top: 4rem;
+    margin-top: 1.75rem;
   }
 
   .offsetUp {
-    margin-top: -1.5rem;
+    margin-top: 0;
   }
 }
 
@@ -69,24 +63,26 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-color: var(--bg-navy);
+  border-radius: 8px;
+  background-color: var(--ivory-soft);
+  border: 1px solid var(--on-light-border);
 }
 
 .portraitImg {
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
 }
 
 .yearsTag {
   position: absolute;
   bottom: 0.75rem;
   left: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--bg-void);
-  background-color: var(--accent-saffron);
+  font-size: 0.8125rem;
+  color: var(--on-light-heading);
+  background-color: var(--gold);
   font-weight: 700;
-  padding: 0.25rem 0.65rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
 }
 
 .personText {
@@ -96,23 +92,24 @@
 }
 
 .villageText {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--text-ash);
+  text-transform: uppercase;
+  color: var(--gold-on-light);
 }
 
 .personName {
   font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 400;
-  color: var(--text-snow);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--on-light-heading);
 }
 
 .personQuote {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  color: var(--text-mist);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--on-light-body);
 }
